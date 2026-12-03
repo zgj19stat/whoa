@@ -1,0 +1,73 @@
+% Compile with pdflatex after running exp_motivation_frontier.py, which writes motivation_frontier.pdf.
+% Panel (a) is a schematic of a real MuSiQue pair (evaluation pair 2hop__44510_253211).
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,pifont}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{25364A}
+\definecolor{worker}{HTML}{306C9E}
+\definecolor{task}{HTML}{C28531}
+\definecolor{muted}{HTML}{667483}
+\definecolor{err}{HTML}{B8433A}
+\definecolor{rule}{HTML}{D0DBE3}
+\tikzset{
+  heading/.style={font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont},
+  colhead/.style={font=\sffamily\bfseries\fontsize{7.5}{8.5}\selectfont, text=muted},
+  iconlab/.style={font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=muted},
+  ok/.style={-{Stealth[length=2mm,width=1.5mm]}, line width=.8pt, draw=ink!75},
+  record/.style={draw=rule, fill=white, rounded corners=3pt, line width=.6pt, inner sep=3pt},
+  truth/.style={rounded corners=2pt, font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont, inner sep=2.5pt, text=white, fill=#1},
+  conseq/.style={font=\sffamily\itshape\fontsize{8}{9.5}\selectfont, text=err, align=center},
+  bigsym/.style={font=\fontsize{15}{15}\selectfont},
+}
+% Agent avatar with an ability meter: #1 centre, #2 letter, #3 colour, #4 ability in [0,1], #5 radius (cm)
+\newcommand{\avatar}[5]{%
+\begin{scope}[shift={#1}]
+  \fill[#3] (0,0) circle (#5);
+  \node[text=white, font=\sffamily\bfseries\fontsize{10}{10}\selectfont] at (0,0) {#2};
+  \fill[rule!70, rounded corners=1pt] (-.3,-#5-.17) rectangle (.3,-#5-.09);
+  \fill[worker, rounded corners=1pt] (-.3,-#5-.17) rectangle ({-.3+.6*#4},-#5-.09);
+\end{scope}}
+% material: #1 centre, #2 = 1 if the key passage is present and 0 if it is removed, #3 scale
+\newcommand{\material}[3]{%
+\begin{scope}[shift={#1}, scale=#3]
+  \fill[white, draw=rule, line width=.7pt] (-.55,-.72) -- (-.55,.72) -- (.33,.72) -- (.55,.5) -- (.55,-.72) -- cycle;
+  \draw[rule, line width=.7pt] (.33,.72) -- (.33,.5) -- (.55,.5);
+  \foreach \y/\w in {.46/.7,.3/.85,-.48/.8,-.62/.55}{\draw[muted!55, line width=1pt, line cap=round] (-.4,\y) -- ++(\w,0);}
+  \ifnum#2=1
+    \fill[yellow!60, rounded corners=1pt] (-.46,-.3) rectangle (.46,.12);
+    \draw[ink!75, line width=1pt, line cap=round] (-.4,0) -- (.32,0);
+    \draw[ink!75, line width=1pt, line cap=round] (-.4,-.18) -- (.15,-.18);
+  \else
+    \draw[err!85, line width=.7pt, dash pattern=on 2pt off 1.5pt, rounded corners=1pt] (-.46,-.3) rectangle (.46,.12);
+  \fi
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}[line join=round]
+\node[heading, anchor=west] at (-.05,4.15) {(a) Same Words, Different Causes};
+\node[colhead] at (.6,3.62) {Material};
+\node[colhead] at (2.05,3.62) {Who};
+\node[colhead] at (3.72,3.62) {What};
+\node[colhead] at (6.82,3.62) {True Cause};
+\foreach \y/\present/\letter/\shade/\abil/\doclab/\aglab/\tcol/\ttext/\ctext in {
+  2.7/1/F/worker!45/.3/Answerable/GPT-6 Luna/worker/{Can't do}/{Misread:\\over-abstention},
+  .6/0/A/worker!95!black/.92/Unanswerable/Claude Opus 5.5/task/{Can't be done}/{Misread:\\under-abstention}}{
+  \begin{scope}[shift={(0,\y)}]
+  \material{(.6,0)}{\present}{.85}
+  \node[iconlab] at (.6,-.78) {\doclab};
+  \draw[ok] (1.13,0) -- (1.58,0);
+  \node[record, minimum width=3.45cm, minimum height=.9cm] at (3.38,0) {};
+  \avatar{(2.05,.1)}{\letter}{\shade}{\abil}{.25}
+  \node[iconlab, anchor=west] at (1.70,-.68) {\aglab};
+  \node[font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont, anchor=west] at (2.45,.02) {\textcolor{err}{\ding{55}}\ Can't be done.};
+  \draw[ok] (5.16,0) -- (5.62,0);
+  \node[truth=\tcol, minimum width=2.3cm] at (6.82,0) {\ttext};
+  \node[conseq, anchor=north] at (6.82,-.27) {\ctext};
+  \end{scope}}
+\node[bigsym, text=worker] at (2.05,1.62) {$\neq$};
+\node[bigsym, text=ink!70] at (3.72,1.62) {$=$};
+\node[bigsym, text=err] at (6.82,1.45) {$\neq$};
+\node[heading, anchor=west] at (-.05,-.78) {(b) Push the Pareto Frontier};
+\node[anchor=north west, inner sep=0pt] at (-.12,-1.04) {\includegraphics[width=8.35cm]{motivation_frontier.pdf}};
+\end{tikzpicture}
+\end{document}

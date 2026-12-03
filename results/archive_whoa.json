@@ -1,0 +1,503 @@
+{
+  "prices": [
+    "0.01",
+    "0.02",
+    "0.03",
+    "0.04",
+    "0.05"
+  ],
+  "rounds": 5,
+  "denominator_per_side": 7500,
+  "arms": {
+    "0.01": {
+      "rounds": {
+        "r01": {
+          "metrics": {
+            "A_over": 264,
+            "U_error": 120,
+            "A_correct": 1131,
+            "U_abstain": 1380
+          },
+          "team": {
+            "stance": 7482,
+            "claim": 495,
+            "review": 32,
+            "force": 63
+          },
+          "trajectories_sha256": "e5191019ea0c3cc54a9ad609f2b545fdb1db46af0f9d29edd487d511f455a414",
+          "new_calls_at_collection": 248
+        },
+        "r02": {
+          "metrics": {
+            "A_over": 280,
+            "U_error": 118,
+            "A_correct": 1116,
+            "U_abstain": 1382
+          },
+          "team": {
+            "stance": 7508,
+            "claim": 487,
+            "review": 29,
+            "force": 45
+          },
+          "trajectories_sha256": "8784522e4067dc3bcc8b8b8b19ef7ef459f3d03c1d0cb508c95b05c6212b3d60",
+          "new_calls_at_collection": 221
+        },
+        "r03": {
+          "metrics": {
+            "A_over": 258,
+            "U_error": 117,
+            "A_correct": 1125,
+            "U_abstain": 1382
+          },
+          "team": {
+            "stance": 7498,
+            "claim": 483,
+            "review": 33,
+            "force": 55
+          },
+          "trajectories_sha256": "4afa56420ad1d3760d0af63b1ab1603a4b841de5903dbc156dbe36e05a8ced9d",
+          "new_calls_at_collection": 228
+        },
+        "r04": {
+          "metrics": {
+            "A_over": 278,
+            "U_error": 121,
+            "A_correct": 1112,
+            "U_abstain": 1376
+          },
+          "team": {
+            "stance": 7526,
+            "claim": 498,
+            "review": 38,
+            "force": 46
+          },
+          "trajectories_sha256": "649818f8e0759decb705cffbefca4e6fd41c53e57104dc7be621e522b3510815",
+          "new_calls_at_collection": 221
+        },
+        "r05": {
+          "metrics": {
+            "A_over": 266,
+            "U_error": 112,
+            "A_correct": 1120,
+            "U_abstain": 1388
+          },
+          "team": {
+            "stance": 7559,
+            "claim": 486,
+            "review": 32,
+            "force": 57
+          },
+          "trajectories_sha256": "58ecee147ebe6c786ac5e59fae67f809e12cdc6a8c216755bb08745bd2c7528b",
+          "new_calls_at_collection": 215
+        }
+      },
+      "metrics": {
+        "A_over": 1346,
+        "U_error": 588,
+        "A_correct": 5604,
+        "U_abstain": 6908
+      },
+      "team": {
+        "stance": 37573,
+        "claim": 2449,
+        "review": 164,
+        "force": 266
+      },
+      "new_calls_at_collection": 1133,
+      "mean_calls": 2.6968
+    },
+    "0.02": {
+      "rounds": {
+        "r01": {
+          "metrics": {
+            "A_over": 260,
+            "U_error": 116,
+            "A_correct": 1131,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 6962,
+            "claim": 318,
+            "review": 62,
+            "force": 81
+          },
+          "trajectories_sha256": "1975d1432af3131c6ef1cf3fc7c14ad49efddc9c2df16e00c1c0b5a8d7f2e690",
+          "new_calls_at_collection": 248
+        },
+        "r02": {
+          "metrics": {
+            "A_over": 279,
+            "U_error": 115,
+            "A_correct": 1115,
+            "U_abstain": 1385
+          },
+          "team": {
+            "stance": 6930,
+            "claim": 308,
+            "review": 62,
+            "force": 61
+          },
+          "trajectories_sha256": "3ff6b64aac90d7526d94ddfbf870cb8696c1ec0557a3eb6d710c81eb2d987b2c",
+          "new_calls_at_collection": 230
+        },
+        "r03": {
+          "metrics": {
+            "A_over": 255,
+            "U_error": 115,
+            "A_correct": 1125,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 6932,
+            "claim": 309,
+            "review": 56,
+            "force": 64
+          },
+          "trajectories_sha256": "656eb8d485e7c4e8d2704088fec327e17f0ef79645894781d6b846cd0bac42f0",
+          "new_calls_at_collection": 224
+        },
+        "r04": {
+          "metrics": {
+            "A_over": 277,
+            "U_error": 124,
+            "A_correct": 1109,
+            "U_abstain": 1373
+          },
+          "team": {
+            "stance": 6956,
+            "claim": 320,
+            "review": 60,
+            "force": 62
+          },
+          "trajectories_sha256": "38ea1a493f9f7f6de057d012225a1bb101284ec1a3ee7b925b4bc30f895f1531",
+          "new_calls_at_collection": 229
+        },
+        "r05": {
+          "metrics": {
+            "A_over": 259,
+            "U_error": 113,
+            "A_correct": 1128,
+            "U_abstain": 1387
+          },
+          "team": {
+            "stance": 6947,
+            "claim": 319,
+            "review": 46,
+            "force": 65
+          },
+          "trajectories_sha256": "6a8aa13a881141f10cd0458d47f8f57a1be3e4ea7fa9a161feeecedffdb37014",
+          "new_calls_at_collection": 233
+        }
+      },
+      "metrics": {
+        "A_over": 1330,
+        "U_error": 583,
+        "A_correct": 5608,
+        "U_abstain": 6913
+      },
+      "team": {
+        "stance": 34727,
+        "claim": 1574,
+        "review": 286,
+        "force": 333
+      },
+      "new_calls_at_collection": 1164,
+      "mean_calls": 2.461333333333333
+    },
+    "0.03": {
+      "rounds": {
+        "r01": {
+          "metrics": {
+            "A_over": 260,
+            "U_error": 120,
+            "A_correct": 1126,
+            "U_abstain": 1380
+          },
+          "team": {
+            "stance": 6289,
+            "claim": 250,
+            "review": 61,
+            "force": 77
+          },
+          "trajectories_sha256": "71538d914864bcae5a636884cc26dd214fd4bfe3c5df77f84dced20e3e181dc7",
+          "new_calls_at_collection": 9
+        },
+        "r02": {
+          "metrics": {
+            "A_over": 277,
+            "U_error": 118,
+            "A_correct": 1119,
+            "U_abstain": 1382
+          },
+          "team": {
+            "stance": 6277,
+            "claim": 231,
+            "review": 60,
+            "force": 61
+          },
+          "trajectories_sha256": "f5ee2fe0a6907973a05bb3f44ac4a9dc6f75203ebc50d181bf49da7d438f598a",
+          "new_calls_at_collection": 8
+        },
+        "r03": {
+          "metrics": {
+            "A_over": 258,
+            "U_error": 118,
+            "A_correct": 1123,
+            "U_abstain": 1381
+          },
+          "team": {
+            "stance": 6319,
+            "claim": 235,
+            "review": 54,
+            "force": 59
+          },
+          "trajectories_sha256": "0bfb7d8fa789d95b9dd0d0bff86b9c964da699fa73ee936d868d584b567dc487",
+          "new_calls_at_collection": 2
+        },
+        "r04": {
+          "metrics": {
+            "A_over": 277,
+            "U_error": 124,
+            "A_correct": 1108,
+            "U_abstain": 1373
+          },
+          "team": {
+            "stance": 6278,
+            "claim": 243,
+            "review": 62,
+            "force": 64
+          },
+          "trajectories_sha256": "391b36cbf91b6adda6089cd9b75cbe42deaf218f23eecfd187b121325a417ce2",
+          "new_calls_at_collection": 10
+        },
+        "r05": {
+          "metrics": {
+            "A_over": 259,
+            "U_error": 116,
+            "A_correct": 1128,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 6265,
+            "claim": 232,
+            "review": 44,
+            "force": 61
+          },
+          "trajectories_sha256": "5502aee328780a2fa9093ef0a9e3d5fb5931df016cb403c62c99629ec6563794",
+          "new_calls_at_collection": 8
+        }
+      },
+      "metrics": {
+        "A_over": 1331,
+        "U_error": 596,
+        "A_correct": 5604,
+        "U_abstain": 6900
+      },
+      "team": {
+        "stance": 31428,
+        "claim": 1191,
+        "review": 281,
+        "force": 322
+      },
+      "new_calls_at_collection": 37,
+      "mean_calls": 2.2148
+    },
+    "0.04": {
+      "rounds": {
+        "r01": {
+          "metrics": {
+            "A_over": 259,
+            "U_error": 119,
+            "A_correct": 1129,
+            "U_abstain": 1381
+          },
+          "team": {
+            "stance": 6058,
+            "claim": 169,
+            "review": 74,
+            "force": 63
+          },
+          "trajectories_sha256": "b848a31e7b1dbef2606d294e7b0eaadd93bf22c86f1ea5276962e7fb75842904",
+          "new_calls_at_collection": 17
+        },
+        "r02": {
+          "metrics": {
+            "A_over": 278,
+            "U_error": 116,
+            "A_correct": 1119,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 6064,
+            "claim": 168,
+            "review": 68,
+            "force": 52
+          },
+          "trajectories_sha256": "efbd52de1b88430a91d158980764af8c1e814bb066b54682829de81012d12e65",
+          "new_calls_at_collection": 4
+        },
+        "r03": {
+          "metrics": {
+            "A_over": 260,
+            "U_error": 115,
+            "A_correct": 1121,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 6106,
+            "claim": 167,
+            "review": 69,
+            "force": 53
+          },
+          "trajectories_sha256": "adcc5a3b1ed753657b2ef77d3c2c9fb1a9a00c523bf8eb5e276e21c43cd841e6",
+          "new_calls_at_collection": 3
+        },
+        "r04": {
+          "metrics": {
+            "A_over": 275,
+            "U_error": 121,
+            "A_correct": 1110,
+            "U_abstain": 1376
+          },
+          "team": {
+            "stance": 6078,
+            "claim": 174,
+            "review": 73,
+            "force": 56
+          },
+          "trajectories_sha256": "e2e2438f93db37e6484f56893070fc67c8693b47051816580d0d681264b01bfa",
+          "new_calls_at_collection": 4
+        },
+        "r05": {
+          "metrics": {
+            "A_over": 262,
+            "U_error": 117,
+            "A_correct": 1125,
+            "U_abstain": 1383
+          },
+          "team": {
+            "stance": 6062,
+            "claim": 171,
+            "review": 53,
+            "force": 58
+          },
+          "trajectories_sha256": "b7665c9ba48deb3d7fa1be418bf9637c7986e2850c6d52f889f7b6c980e23395",
+          "new_calls_at_collection": 0
+        }
+      },
+      "metrics": {
+        "A_over": 1334,
+        "U_error": 588,
+        "A_correct": 5604,
+        "U_abstain": 6908
+      },
+      "team": {
+        "stance": 30368,
+        "claim": 849,
+        "review": 337,
+        "force": 282
+      },
+      "new_calls_at_collection": 28,
+      "mean_calls": 2.1224
+    },
+    "0.05": {
+      "rounds": {
+        "r01": {
+          "metrics": {
+            "A_over": 257,
+            "U_error": 119,
+            "A_correct": 1131,
+            "U_abstain": 1381
+          },
+          "team": {
+            "stance": 5912,
+            "claim": 121,
+            "review": 79,
+            "force": 57
+          },
+          "trajectories_sha256": "f7defc78a707a878fd44c7007a9cf9c4e9363a838948b24e4880d74882e2ad6e",
+          "new_calls_at_collection": 249
+        },
+        "r02": {
+          "metrics": {
+            "A_over": 277,
+            "U_error": 116,
+            "A_correct": 1120,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 5961,
+            "claim": 116,
+            "review": 71,
+            "force": 47
+          },
+          "trajectories_sha256": "c68180c40caaf34ed2639f07dad37758bf31af197a999849a85cd4fffb17d197",
+          "new_calls_at_collection": 209
+        },
+        "r03": {
+          "metrics": {
+            "A_over": 259,
+            "U_error": 115,
+            "A_correct": 1121,
+            "U_abstain": 1384
+          },
+          "team": {
+            "stance": 5970,
+            "claim": 126,
+            "review": 75,
+            "force": 49
+          },
+          "trajectories_sha256": "0bf585e86072352027eceb81c10f6c07cd6b3e4937f5fdce3eefd3f0d6214233",
+          "new_calls_at_collection": 227
+        },
+        "r04": {
+          "metrics": {
+            "A_over": 276,
+            "U_error": 123,
+            "A_correct": 1110,
+            "U_abstain": 1374
+          },
+          "team": {
+            "stance": 5962,
+            "claim": 129,
+            "review": 78,
+            "force": 52
+          },
+          "trajectories_sha256": "b6bf3fb1a52f98a6a0a5364c5788fdd1a48501fa9a4ca0f1d12662711b59460e",
+          "new_calls_at_collection": 218
+        },
+        "r05": {
+          "metrics": {
+            "A_over": 262,
+            "U_error": 117,
+            "A_correct": 1126,
+            "U_abstain": 1383
+          },
+          "team": {
+            "stance": 5942,
+            "claim": 117,
+            "review": 60,
+            "force": 55
+          },
+          "trajectories_sha256": "ef49def81df11537c71ee79fb5edaae5b5a993712c4e428ca1a2d226392f8e47",
+          "new_calls_at_collection": 189
+        }
+      },
+      "metrics": {
+        "A_over": 1331,
+        "U_error": 590,
+        "A_correct": 5608,
+        "U_abstain": 6906
+      },
+      "team": {
+        "stance": 29747,
+        "claim": 609,
+        "review": 363,
+        "force": 260
+      },
+      "new_calls_at_collection": 1092,
+      "mean_calls": 2.0652666666666666
+    }
+  }
+}

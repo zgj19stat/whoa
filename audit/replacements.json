@@ -1,0 +1,60 @@
+{
+  "accepted": 312,
+  "candidates_checked": 371,
+  "strata": [
+    {
+      "split": "cal",
+      "hops": 4,
+      "remaining": 0,
+      "accepted_by_source": {
+        "train": 0,
+        "dev": 8
+      }
+    },
+    {
+      "split": "eval",
+      "hops": 4,
+      "remaining": 0,
+      "accepted_by_source": {
+        "train": 97,
+        "dev": 0
+      }
+    },
+    {
+      "split": "cal",
+      "hops": 3,
+      "remaining": 0,
+      "accepted_by_source": {
+        "train": 10,
+        "dev": 0
+      }
+    },
+    {
+      "split": "eval",
+      "hops": 3,
+      "remaining": 0,
+      "accepted_by_source": {
+        "train": 129,
+        "dev": 0
+      }
+    },
+    {
+      "split": "cal",
+      "hops": 2,
+      "remaining": 0,
+      "accepted_by_source": {
+        "train": 5,
+        "dev": 0
+      }
+    },
+    {
+      "split": "eval",
+      "hops": 2,
+      "remaining": 0,
+      "accepted_by_source": {
+        "train": 63,
+        "dev": 0
+      }
+    }
+  ]
+}

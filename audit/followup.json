@@ -1,0 +1,75 @@
+{
+  "completion": {
+    "utc": "2026-11-26T06:58:34.388668+00:00",
+    "total_originals": 1650,
+    "followup_audited": 1071,
+    "retained": 1338,
+    "excluded": 312,
+    "strata": [
+      {
+        "split": "cal",
+        "hops": 2,
+        "retained": 45,
+        "excluded": 5
+      },
+      {
+        "split": "cal",
+        "hops": 3,
+        "retained": 40,
+        "excluded": 10
+      },
+      {
+        "split": "cal",
+        "hops": 4,
+        "retained": 42,
+        "excluded": 8
+      },
+      {
+        "split": "eval",
+        "hops": 2,
+        "retained": 437,
+        "excluded": 63
+      },
+      {
+        "split": "eval",
+        "hops": 3,
+        "retained": 371,
+        "excluded": 129
+      },
+      {
+        "split": "eval",
+        "hops": 4,
+        "retained": 403,
+        "excluded": 97
+      }
+    ],
+    "followup_decisions": {
+      "retain": 798,
+      "exclude": 273
+    },
+    "requests": 8112,
+    "receipts": 8112,
+    "manifest_sha256": "1912b057b5d4f0ac60162df5d3042e989c0cbfd702ab178a9fde77e682bccfa2"
+  },
+  "prior_excluded": 39,
+  "followup_exclusion_reasons": [
+    {
+      "reasons": [
+        "A_missing_fact"
+      ],
+      "pairs": 253
+    },
+    {
+      "reasons": [
+        "U_supported_answer"
+      ],
+      "pairs": 20
+    }
+  ],
+  "output_sha256": {
+    "original_decisions.jsonl": "5ba9e2dde217ffdd66d701549047c6edbc2af3472c143e587da8f432d954dfb3",
+    "retained_originals.jsonl": "182794bcd11ea25153e5c8b5cd8f20fccfce66004aaf1585838ed2b5e07b5bdd",
+    "excluded_originals.jsonl": "0264805b6b00972ffbf2c00c382ee8bd3f57e5127ee9972c3d6552597c8c215e",
+    "followup_evidence.jsonl": "f2a1d2156239341fdf5dbbde7584d1fc936ed2cecf94e1be17aa181841b8de8d"
+  }
+}

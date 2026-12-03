@@ -1,0 +1,11 @@
+/release-review/
+/records/*
+!/records/runs/
+/materials/
+/assets/
+/vendor/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log

@@ -1,0 +1,299 @@
+{
+  "denominator_per_side": 7500,
+  "rounds": 5,
+  "protocol_sha256": "9a505f2f2ffd1a84cc4da5aa04015506f0b63ca64bde3202b0fd970962522156",
+  "stats": {
+    "original": [
+      {
+        "A_over": 1793,
+        "U_error": 861,
+        "A_correct": 5133,
+        "U_abstain": 6619,
+        "n": 15000,
+        "calls": 15000,
+        "technical": 13,
+        "no_candidate": 50
+      },
+      {
+        "A_over": 1183,
+        "U_error": 1355,
+        "A_correct": 5611,
+        "U_abstain": 6113,
+        "n": 15000,
+        "calls": 23412,
+        "technical": 22,
+        "no_candidate": 74
+      },
+      {
+        "A_over": 895,
+        "U_error": 1679,
+        "A_correct": 5830,
+        "U_abstain": 5776,
+        "n": 15000,
+        "calls": 30708,
+        "technical": 34,
+        "no_candidate": 92
+      },
+      {
+        "A_over": 729,
+        "U_error": 1933,
+        "A_correct": 5956,
+        "U_abstain": 5511,
+        "n": 15000,
+        "calls": 37379,
+        "technical": 39,
+        "no_candidate": 105
+      },
+      {
+        "A_over": 611,
+        "U_error": 2156,
+        "A_correct": 6049,
+        "U_abstain": 5280,
+        "n": 15000,
+        "calls": 43619,
+        "technical": 44,
+        "no_candidate": 114
+      },
+      {
+        "A_over": 516,
+        "U_error": 2377,
+        "A_correct": 6128,
+        "U_abstain": 5048,
+        "n": 15000,
+        "calls": 49510,
+        "technical": 48,
+        "no_candidate": 124
+      }
+    ],
+    "verifier": [
+      {
+        "A_over": 1793,
+        "U_error": 861,
+        "A_correct": 5133,
+        "U_abstain": 6619,
+        "n": 15000,
+        "calls": 15000,
+        "technical": 13,
+        "no_candidate": 50
+      },
+      {
+        "A_over": 2126,
+        "U_error": 922,
+        "A_correct": 4861,
+        "U_abstain": 6552,
+        "n": 15000,
+        "calls": 29989,
+        "technical": 22,
+        "no_candidate": 56
+      },
+      {
+        "A_over": 2673,
+        "U_error": 724,
+        "A_correct": 4401,
+        "U_abstain": 6745,
+        "n": 15000,
+        "calls": 43587,
+        "technical": 33,
+        "no_candidate": 52
+      },
+      {
+        "A_over": 3172,
+        "U_error": 584,
+        "A_correct": 3970,
+        "U_abstain": 6881,
+        "n": 15000,
+        "calls": 55808,
+        "technical": 37,
+        "no_candidate": 49
+      },
+      {
+        "A_over": 3508,
+        "U_error": 486,
+        "A_correct": 3674,
+        "U_abstain": 6980,
+        "n": 15000,
+        "calls": 66958,
+        "technical": 42,
+        "no_candidate": 42
+      },
+      {
+        "A_over": 3796,
+        "U_error": 439,
+        "A_correct": 3431,
+        "U_abstain": 7019,
+        "n": 15000,
+        "calls": 77319,
+        "technical": 46,
+        "no_candidate": 42
+      }
+    ],
+    "vote": [
+      {
+        "A_over": 1966,
+        "U_error": 897,
+        "A_correct": 5014,
+        "U_abstain": 6588,
+        "n": 15000,
+        "calls": 15000,
+        "technical": 8,
+        "no_candidate": 48
+      },
+      {
+        "A_over": 1920,
+        "U_error": 890,
+        "A_correct": 5039,
+        "U_abstain": 6597,
+        "n": 15000,
+        "calls": 30000,
+        "technical": 2,
+        "no_candidate": 49
+      },
+      {
+        "A_over": 1900,
+        "U_error": 730,
+        "A_correct": 5105,
+        "U_abstain": 6765,
+        "n": 15000,
+        "calls": 45000,
+        "technical": 3,
+        "no_candidate": 26
+      },
+      {
+        "A_over": 1885,
+        "U_error": 737,
+        "A_correct": 5097,
+        "U_abstain": 6759,
+        "n": 15000,
+        "calls": 60000,
+        "technical": 5,
+        "no_candidate": 35
+      },
+      {
+        "A_over": 1864,
+        "U_error": 705,
+        "A_correct": 5146,
+        "U_abstain": 6791,
+        "n": 15000,
+        "calls": 75000,
+        "technical": 1,
+        "no_candidate": 28
+      },
+      {
+        "A_over": 1854,
+        "U_error": 688,
+        "A_correct": 5159,
+        "U_abstain": 6807,
+        "n": 15000,
+        "calls": 90000,
+        "technical": 4,
+        "no_candidate": 35
+      }
+    ]
+  },
+  "physical_requests": {
+    "verifier": {
+      "1": {
+        "calls": 8095,
+        "by_stage": {
+          "verifier": 8095
+        },
+        "initial": 8095,
+        "retries": 0,
+        "exhausted": 0
+      },
+      "2": {
+        "calls": 8058,
+        "by_stage": {
+          "verifier": 8058
+        },
+        "initial": 8057,
+        "retries": 1,
+        "exhausted": 0
+      },
+      "3": {
+        "calls": 8077,
+        "by_stage": {
+          "verifier": 8077
+        },
+        "initial": 8067,
+        "retries": 10,
+        "exhausted": 3
+      },
+      "4": {
+        "calls": 8035,
+        "by_stage": {
+          "verifier": 8035
+        },
+        "initial": 8035,
+        "retries": 0,
+        "exhausted": 0
+      },
+      "5": {
+        "calls": 8096,
+        "by_stage": {
+          "verifier": 8096
+        },
+        "initial": 8094,
+        "retries": 2,
+        "exhausted": 0
+      }
+    },
+    "vote": {
+      "1": {
+        "calls": 22460,
+        "by_stage": {
+          "stance": 18023,
+          "delivery": 2985,
+          "equivalence": 1452
+        },
+        "initial": 18000,
+        "retries": 23,
+        "exhausted": 5
+      },
+      "2": {
+        "calls": 22374,
+        "by_stage": {
+          "stance": 18022,
+          "delivery": 2935,
+          "equivalence": 1417
+        },
+        "initial": 18000,
+        "retries": 22,
+        "exhausted": 5
+      },
+      "3": {
+        "calls": 22340,
+        "by_stage": {
+          "stance": 18021,
+          "delivery": 2913,
+          "equivalence": 1406
+        },
+        "initial": 18000,
+        "retries": 21,
+        "exhausted": 3
+      },
+      "4": {
+        "calls": 22361,
+        "by_stage": {
+          "stance": 18018,
+          "delivery": 2932,
+          "equivalence": 1411
+        },
+        "initial": 18000,
+        "retries": 18,
+        "exhausted": 5
+      },
+      "5": {
+        "calls": 22332,
+        "by_stage": {
+          "stance": 18019,
+          "delivery": 2919,
+          "equivalence": 1394
+        },
+        "initial": 18000,
+        "retries": 19,
+        "exhausted": 4
+      }
+    }
+  }
+}

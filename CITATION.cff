@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the WHOA paper when using this software or its results. Guojun Zhu and Xinyou Chen contributed equally."
+title: "Can't Be Done or Can't Do? Attributing Abstention in Decentralized Heterogeneous Multi-Agent Systems"
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Guojun
+  - family-names: Chen
+    given-names: Xinyou
+  - family-names: Zhang
+    given-names: Zhi
+  - family-names: Zhou
+    given-names: Doudou
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/zgj19stat/whoa"
