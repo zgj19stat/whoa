@@ -29,7 +29,7 @@ Each entry is a percentage, with the sample standard deviation over five repeats
 | Majority Vote | 16.95 (0.46) | 79.77 (0.33) | 60.93 (0.69) |
 | MIRT-Router | 15.16 (0.17) | 81.17 (0.15) | 64.28 (0.34) |
 | EARS | 15.16 (0.17) | 81.17 (0.15) | 64.28 (0.34) |
-| Dawid–Skene | 15.89 (0.39) | 80.54 (0.41) | 62.76 (0.79) |
+| Weighted Vote | 15.89 (0.39) | 80.54 (0.41) | 62.76 (0.79) |
 | WHOA | **12.75 (0.47)** | **83.47 (0.46)** | **67.95 (0.66)** |
 
 ## Reproduce the paper
@@ -42,7 +42,7 @@ python3 scripts/download_trajectories.py
 python3 -B scripts/reproduce_all.py
 ```
 
-The first script downloads two versioned archives and verifies each file. The second runs offline and checks Tables 1–4, the text comparisons, and the 73 settings plotted in the main experiments. The checked values, full-precision differences, and intervals are in [results/paper.json](results/paper.json). For dataset reconstruction, policy replay, and individual figures see [the reproduction guide](docs/REPRODUCE.md). The [release assets](https://github.com/zgj19stat/whoa/releases/tag/v1.0.0) contain the trajectories and usage receipts.
+The first script downloads two versioned archives and verifies each file. The second runs offline and checks Tables 1–4, the text comparisons, and the 73 settings plotted in the main experiments. The checked values, full-precision differences, and intervals are in [results/paper.json](results/paper.json). For dataset reconstruction, policy replay, and individual figures see [the reproduction guide](docs/REPRODUCE.md). The [release assets](https://github.com/zgj19stat/whoa/releases/tag/v1.0.1) contain the trajectories and usage receipts.
 
 ## Data and attribution
 

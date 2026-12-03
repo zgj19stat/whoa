@@ -24,7 +24,7 @@ CURVES = [  # key, setting pattern, label, colour, marker, line style, filled po
     ('verifier', 'K{}', 'All-Approve', '#a56225', 's', '--', None),
     ('vote', 'K{}', 'Majority Vote', '#18756b', '^', '-.', None),
     ('irt_router', 'K{}', 'MIRT-Router', '#1c68a6', 's', '-', 1),
-    ('ds_vote', 't0.5_K{}', 'Dawid–Skene', '#693e86', 'v', '-', 2),
+    ('ds_vote', 't0.5_K{}', 'Weighted Vote', '#693e86', 'v', '-', 2),
     ('ears', 'random_K{}', 'EARS', '#cc5a25', 'o', '-', None),
 ]
 PANELS = [
@@ -96,7 +96,7 @@ def main_figure():
 
 
 def settings_figure():
-    curves = [('ds_vote', f't{t:.1f}' + '_K{}', f'Dawid–Skene (threshold {t:.1f})', c, 'v', ls, None)
+    curves = [('ds_vote', f't{t:.1f}' + '_K{}', f'Weighted Vote (threshold {t:.1f})', c, 'v', ls, None)
               for t, c, ls in [(.3, '#1d6c92', '--'), (.4, '#218684', '--'), (.5, '#693e86', '-'),
                                (.6, '#b6783b', ':'), (.7, '#b84955', '-.')]]
     curves += [('ears', 'random_K{}', 'EARS (random order)', '#cc5a25', 'o', '-', None),

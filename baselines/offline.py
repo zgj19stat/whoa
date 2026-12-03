@@ -1,3 +1,4 @@
+"""Replay MIRT-Router, EARS, and Weighted Vote on recorded agent stances."""
 from collections import Counter, defaultdict
 from itertools import combinations
 import numpy as np

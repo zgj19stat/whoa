@@ -12,7 +12,7 @@
 | irt_router | MIRT-Router |
 | native_cost | MIRT-Router (cost) |
 | ears | EARS |
-| ds_vote | Dawid–Skene |
+| `ds_vote` | Weighted Vote |
 | P1 | Question-family assignments in `whoa/folds.json` |
 | P2 | `records/profiling/`, `records/whoa/first_stances/` and `records/whoa/first_answer/` |
 | P3 | `whoa/` and `records/whoa/evaluation/` |
