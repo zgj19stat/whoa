@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOA · Pushing the Pareto frontier</title>
+<style>
+  :root { color-scheme: light; --ink: #202d38; --muted: #596977; --line: #d7dfe3; --berry: #922d59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 30px 32px 21px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  h1 { font-size: clamp(25px, 4.1vw, 39px); line-height: 1.14; letter-spacing: -.045em; margin: 0; }
+  header span { color: var(--muted); font-size: 14px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 181px; gap: 20px; align-items: center; margin-top: 8px; }
+  #plot { display: block; width: 100%; overflow: visible; }
+  svg text { font-family: inherit; }
+  .control { text-align: center; border-left: 1px solid var(--line); padding-left: 18px; }
+  h2 { margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -.025em; }
+  #dial { color: var(--ink); display: block; width: 142px; max-width: 100%; height: auto; margin: 2px auto 0; overflow: visible;
+          touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: 3px; border-radius: 18px; }
+  #dial:focus-visible { outline: 2px solid var(--berry); }
+  #dial:active { cursor: grabbing; }
+  .tip { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+  @media(max-width: 620px) {
+    main { padding: 20px 16px; }
+    .layout { grid-template-columns: 1fr; gap: 3px; }
+    .control { display: grid; grid-template-columns: auto 112px; column-gap: 25px; justify-content: center;
+               align-items: center; border: 0; border-top: 1px solid var(--line); padding: 9px 0 0; text-align: left; }
+    .control h2 { align-self: end; }
+    .control .tip { align-self: start; }
+    #dial { grid-column: 2; grid-row: 1 / 3; width: 112px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Pushing the Pareto frontier</h1><span>Motivation schematic</span></header>
+  <div class="layout">
+    <svg id="plot" viewBox="0 0 650 355" role="img" aria-labelledby="plot-title plot-desc">
+      <title id="plot-title">How running cost changes the abstention trade-off</title>
+      <desc id="plot-desc">As cost rises, two baseline markers slide in opposite directions on a fixed frontier. The WHOA diamond moves toward the origin, lowering both over-abstention and under-abstention.</desc>
+      <defs>
+        <marker id="axis-arrow" viewBox="0 0 7 7" markerWidth="6" markerHeight="6" refX="5.8" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#82939e"/></marker>
+        <marker id="trace-arrow" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#922d59"/></marker>
+      </defs>
+      <path id="region" fill="#f0f3f4"/>
+      <path d="M52 302V44 M52 302H630" stroke="#82939e" stroke-width="1.5" fill="none" marker-end="url(#axis-arrow)"/>
+      <text x="51" y="26" fill="#334654" font-size="17">Under-abstention</text>
+      <text x="628" y="333" text-anchor="end" fill="#334654" font-size="17">Over-abstention</text>
+      <text x="42" y="318" text-anchor="end" fill="#687987" font-size="13">0</text>
+      <path id="frontier" fill="none" stroke="#71838e" stroke-width="3" stroke-linecap="round"/>
+      <text x="364" y="202" fill="#536673" font-size="19" font-weight="600">Baseline Pareto frontier</text>
+      <circle id="base-left" r="6.4" fill="#617582" stroke="#fff" stroke-width="2"/>
+      <circle id="base-right" r="6.4" fill="#617582" stroke="#fff" stroke-width="2"/>
+      <path id="trace" fill="none" stroke="#922d59" stroke-width="2.6" stroke-dasharray="4 5" stroke-linecap="round"/>
+      <path id="origin-guide" fill="none" stroke="#922d59" stroke-width="2" marker-end="url(#trace-arrow)"/>
+      <path id="whoa" d="M0 -8.5 8.5 0 0 8.5 -8.5 0Z" fill="#922d59" stroke="white" stroke-width="2"/>
+      <text id="whoa-label" text-anchor="end" fill="#922d59" font-size="21" font-weight="700">WHOA</text>
+    </svg>
+    <section class="control" aria-labelledby="control-title">
+      <h2 id="control-title">Running cost</h2>
+      <svg id="dial" viewBox="0 0 160 146" role="slider" tabindex="0" aria-label="Running cost"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-describedby="help">
+        <path id="dial-track" fill="none" stroke="#dce3e7" stroke-width="4" stroke-linecap="round"/>
+        <path id="dial-progress" fill="none" stroke="#922d59" stroke-width="4" stroke-linecap="round"/>
+        <g id="ticks" stroke="#99a7ae" stroke-width="1.2"/>
+        <circle cx="80" cy="72" r="43" fill="#f2f4f5" stroke="#aebac1" stroke-width="1.4"/>
+        <circle cx="80" cy="72" r="36" fill="#fff" stroke="#e0e6e9"/>
+        <line id="needle" x1="80" y1="42" x2="80" y2="57" stroke="#922d59" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="80" cy="72" r="3.2" fill="#99a7b0"/>
+        <g font-size="13" fill="#536673" text-anchor="middle">
+          <text x="29" y="134">Low</text><text x="131" y="134">High</text>
+        </g>
+      </svg>
+      <p id="help" class="tip">Drag the dial or use ← →</p>
+    </section>
+  </div>
+</main>
+<script>
+  const find = (id) => document.getElementById(id);
+  const dial = find("dial");
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const barrier = x => 301 - 30000 / (x + 29);
+  const coords = (x,y) => x.toFixed(2) + " " + y.toFixed(2);
+  const curve = Array.from({length: 231}, (_,i) => {
+    const x = 94 + i*2.25;
+    return (i ? "L" : "M") + coords(x, barrier(x));
+  }).join(" ");
+  find("frontier").setAttribute("d", curve);
+  find("region").setAttribute("d", curve + " V40 H94 Z");
+
+  function dialPoint(angle, radius) {
+    const r = angle*Math.PI/180;
+    return coords(80+radius*Math.sin(r),72-radius*Math.cos(r));
+  }
+  function arc(angle) {
+    return "M"+dialPoint(-130,56)+" A56 56 0 "+(angle+130>180 ? "1" : "0")+" 1 "+dialPoint(angle,56);
+  }
+  find("dial-track").setAttribute("d",arc(130));
+  for(let i=0; i<=10; i++) {
+    const angle = -130+i*26;
+    const tick = document.createElementNS("http://www.w3.org/2000/svg","path");
+    tick.setAttribute("d","M"+dialPoint(angle,47)+" L"+dialPoint(angle,51));
+    find("ticks").appendChild(tick);
+  }
+  const x0 = 333, y0 = barrier(x0);
+  let cost;
+  function setCost(value) {
+    cost = clamp(value);
+    const angle = -130 + 260*cost;
+    dial.setAttribute("aria-valuenow",Math.round(cost*100));
+    dial.setAttribute("aria-valuetext",["Low","Medium-low","Medium","Medium-high","High"][Math.round(cost*4)]);
+    find("dial-progress").setAttribute("d",arc(angle));
+    find("needle").setAttribute("transform","rotate("+angle+" 80 72)");
+    for(const [id,x] of [["base-left",x0-20-191*cost],["base-right",x0+20+231*cost]]) {
+      find(id).setAttribute("cx",x);
+      find(id).setAttribute("cy",barrier(x));
+    }
+    const x = x0-191*cost, y = y0+63*cost;
+    find("trace").setAttribute("d","M"+coords(x0,y0)+" L"+coords(x,y));
+    find("whoa").setAttribute("transform","translate("+coords(x,y)+")");
+    find("whoa-label").setAttribute("x",x-10);
+    find("whoa-label").setAttribute("y",y+21-32*Math.min(1,cost/.38));
+    find("origin-guide").setAttribute("d",cost>0.025 ? "M"+coords(x-10,y+3.3)+" l-15 5" : "");
+  }
+  setCost(.55);
+
+  function localPoint(event) {
+    return new DOMPoint(event.clientX,event.clientY).matrixTransform(dial.getScreenCTM().inverse());
+  }
+  function ringValue(p) {
+    const angle = Math.atan2(p.x-80,72-p.y)*180/Math.PI;
+    return clamp((angle+130)/260);
+  }
+  let drag;
+  dial.addEventListener("pointerdown", event => {
+    if (drag || event.button !== 0) return;
+    const p = localPoint(event);
+    drag = {id:event.pointerId, p, start:cost, ring:Math.hypot(p.x-80,p.y-72)>46};
+    dial.focus({preventScroll:true});
+    dial.setPointerCapture(event.pointerId);
+    if (drag.ring) setCost(ringValue(p));
+  });
+  dial.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const p = localPoint(event);
+    setCost(drag.ring ? ringValue(p) : drag.start+(p.x-drag.p.x+drag.p.y-p.y)/105);
+  });
+  dial.addEventListener("lostpointercapture", () => { drag = null; });
+  dial.addEventListener("keydown", event => {
+    const values = {ArrowLeft:cost-.05,ArrowDown:cost-.05,ArrowRight:cost+.05,ArrowUp:cost+.05,Home:0,End:1};
+    if (Object.hasOwn(values,event.key)) { event.preventDefault(); setCost(values[event.key]); }
+  });
+</script>
+</body>
+</html>
