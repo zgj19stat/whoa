@@ -2,8 +2,6 @@
 
 **Can't Be Done or Can't Do? Attributing Abstention in Decentralized Heterogeneous Multi-Agent Systems**
 
-Guojun Zhu*, Xinyou Chen*, Zhi Zhang and Doudou Zhou. *Equal contribution.* Preprint identifier: `arXiv:XXXX.XXXXX`.
-
 WHOA uses agent profiles to distinguish a task that the supplied evidence cannot resolve from a task that one agent cannot solve. Its Attributor updates the probability of task-level unanswerability from the observed stances and checks. For each unfinished task, its Router selects the agent and query with the greatest expected gain when that gain exceeds the asking cost λ. The code and frozen parameters are in [whoa](whoa/).
 
 ## Reproduce the paper
@@ -44,7 +42,6 @@ The MIRT-Router baseline adapts the upstream MIRT model to the six agents in thi
 @article{zhu2026whoa,
   title = {Can't Be Done or Can't Do? Attributing Abstention in Decentralized Heterogeneous Multi-Agent Systems},
   author = {Zhu, Guojun and Chen, Xinyou and Zhang, Zhi and Zhou, Doudou},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
   year = {2026}
 }
 ```
