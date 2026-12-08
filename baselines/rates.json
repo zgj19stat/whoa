@@ -1,0 +1,65 @@
+{
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261123095841/us-east-2/index.csv",
+  "region": "us-east-2",
+  "unit": "USD per million tokens; US geographic, standard short context",
+  "rates": {
+    "claude-opus-5-5": {
+      "cache_read_tokens": 0.22,
+      "output_tokens": 22.0,
+      "cache_write_tokens_1h": 8.8,
+      "cache_write_tokens": 5.5,
+      "input_tokens": 4.4
+    },
+    "claude-sonnet-5-5": {
+      "cache_write_tokens_1h": 4.4,
+      "input_tokens": 2.2,
+      "cache_read_tokens": 0.11,
+      "cache_write_tokens": 2.75,
+      "output_tokens": 11.0
+    },
+    "claude-haiku-5-5": {
+      "input_tokens": 0.11,
+      "cache_write_tokens": 0.1375,
+      "cache_read_tokens": 0.011,
+      "cache_write_tokens_1h": 0.22,
+      "output_tokens": 0.55
+    },
+    "gpt-6.1-sol": {
+      "input_tokens": 2.2,
+      "output_tokens": 11.0,
+      "cache_read_tokens": 0.11,
+      "cache_write_tokens_30m": 2.75
+    },
+    "gpt-6.1-terra": {
+      "cache_read_tokens": 0.055,
+      "cache_write_tokens_30m": 1.375,
+      "input_tokens": 1.1,
+      "output_tokens": 5.5
+    },
+    "gpt-6-luna": {
+      "cache_write_tokens_30m": 0.1375,
+      "input_tokens": 0.11,
+      "cache_read_tokens": 0.011,
+      "output_tokens": 0.55
+    },
+    "gpt-6.2-sol": {
+      "input_tokens": 2.2,
+      "output_tokens": 11.0,
+      "cache_read_tokens": 0.11,
+      "cache_write_tokens_30m": 2.75
+    },
+    "claude-fable-5-2": {
+      "cache_read_tokens": 0.44,
+      "output_tokens": 44.0,
+      "cache_write_tokens_1h": 17.6,
+      "cache_write_tokens": 11.0,
+      "input_tokens": 8.8
+    },
+    "gpt-6.2-astra": {
+      "input_tokens": 8.8,
+      "output_tokens": 44.0,
+      "cache_read_tokens": 0.44,
+      "cache_write_tokens_30m": 11.0
+    }
+  }
+}

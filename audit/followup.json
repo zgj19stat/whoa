@@ -1,0 +1,16 @@
+{
+  "followup_exclusion_reasons": [
+    {
+      "reasons": [
+        "A_missing_fact"
+      ],
+      "pairs": 253
+    },
+    {
+      "reasons": [
+        "U_supported_answer"
+      ],
+      "pairs": 20
+    }
+  ]
+}
