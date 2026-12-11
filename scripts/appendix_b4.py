@@ -32,7 +32,6 @@ def size_ablation(root, section, meta, reference, family_index, weights, family_
         paired = defaultdict(dict)
         seen = set()
         round_costs = []
-        total_calls = 0
         assert [b["repeat"] for b in bills] == list(range(1, 6))
         for bill in bills:
             repeat = bill["repeat"]
@@ -56,7 +55,6 @@ def size_ablation(root, section, meta, reference, family_index, weights, family_
             if size == "4":
                 assert set(first_agents) == {1, 2, 4, 5}
             assert calls == bill["calls"]
-            total_calls += calls
             usd = metered_cost(rates, bill["by_model"])
             round_costs.append(per_thousand(usd, calls, bill["missing"], 3000))
         assert seen == meta.keys() and len(paired) == 7500
@@ -71,7 +69,6 @@ def size_ablation(root, section, meta, reference, family_index, weights, family_
             figure_counts[size] = rounds.sum(axis=0)
         else:
             row.update({k:float(np.mean(v)) for k,v in metrics.items()})
-            row["calls_per_task"] = total_calls/15000
         if section == "team_size" or size == "75":
             difference = family_errors - reference[:, :2].sum(axis=1)
             row["paired_Err"] = [difference.sum()/150, *bootstrap(difference, weights, 2*family_sizes)]

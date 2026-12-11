@@ -1,4 +1,4 @@
-"""Compare all empirical plotting coordinates for Figures 4 through 6 with their archived counts."""
+"""Compare all empirical plotting coordinates for Figures B.1 through B.3 with their archived counts."""
 from collections import Counter, defaultdict
 import csv
 import json
@@ -42,7 +42,7 @@ def verify():
     assert len(points)==3
     for (low,est,high),source in zip(points,data["signatures"]):
         compare([est,low,high],source)
-    print("Verified the 90 Figure 4 cells against model totals and all 15 Figure 5 and 6 point estimates and intervals.")
+    print("Verified the 90 Figure B.1 cells against model totals and all 15 Figure B.2 and B.3 point estimates and intervals.")
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ Each entry is a percentage, with the sample standard deviation over five repeats
 | Weighted Vote | 15.89 (0.39) | 80.54 (0.41) | 62.76 (0.79) |
 | WHOA | **12.75 (0.47)** | **83.47 (0.46)** | **67.95 (0.66)** |
 
-MM-AQA uses MAS-Itr with Claude Opus 5.5 as Verifier, up to three rounds and confidence threshold 0. CSC uses miscoverage α = 0.15 in the table. Its filled marker in Figure 3 is the prespecified α = 0.05. [All baseline settings (Figure 7)](figures/MuSiQue/exp_baseline_settings.pdf)
+MM-AQA uses MAS-Itr with Claude Opus 5.5 as Verifier, up to three rounds and confidence threshold 0. CSC uses miscoverage α = 0.15 in the table. Its filled marker in Figure 3 is the prespecified α = 0.05. [All baseline settings (Figure B.4)](figures/MuSiQue/exp_baseline_settings.pdf)
 
 ### Team size and running cost
 
@@ -52,9 +52,15 @@ The four-agent team drops Claude Opus 5.5 and GPT-6.1 Sol from the six-agent tea
 
 ### Profiling and threshold sensitivity
 
-At λ = 0.02, WHOA's Err was 14.42%, 13.54%, 13.05% and 12.75% with 15, 30, 75 and 150 profiling pairs, respectively. The 75-pair setting differed from the full setting by 0.30 percentage points (paired 95% interval −0.05 to 0.60).
+At λ = 0.02, WHOA's Err was 14.42%, 13.54%, 13.05% and 12.75% with 15, 30, 75 and 150 profiling pairs, respectively. The 75-pair setting differed from the full setting by 0.30% (paired 95% interval −0.05% to 0.60%).
 
-On the profiling tasks, the largest reduction in Err and the largest increase in Acc across 357 threshold combinations were each 0.13 percentage points relative to the fixed thresholds (0.90, 0). Each combination uses 6,000 held-out stance replays. [Appendix B.4 reproduction details](docs/REPRODUCE.md#appendix-b4) · [Full threshold grid](results/threshold_grid.csv)
+On the profiling tasks, the largest reduction in Err and the largest increase in Acc across 357 threshold combinations were each 0.13% relative to the fixed thresholds (0.90, 0). Each combination uses 6,000 held-out stance replays. [Appendix B.4 reproduction details](docs/REPRODUCE.md#appendix-b4) · [Full threshold grid](results/threshold_grid.csv)
+
+### Personas and online estimation
+
+Six personas of one LLM do not replace six LLMs. With six personas of GPT-6.1 Sol, Err rises by 3.72% (paired 95% interval 2.76% to 4.51%). With six personas of Claude Opus 5.5, Err is also higher while the running cost is 1.7 times that of six LLMs. [Personas](whoa/personas.json)
+
+Without profiling tasks, the online variant of WHOA estimates its parameters during deployment by the EM algorithm from feedback on whether each closed task is answerable. It reaches an Err of 13.69%, or 13.72% when this feedback stops after the first 300 tasks, and both settings outperform every baseline in Err, Acc and PAcc. Appendix B.5 also reports medium and weak feedback. [Estimator](whoa/online_em.py) · [Feedback levels](whoa/online_feedback.py) · [Reproduction details](docs/REPRODUCE.md#personas-and-online-estimation)
 
 ## Reproduce the paper
 
@@ -66,7 +72,7 @@ python3 scripts/download_trajectories.py
 python3 -B scripts/reproduce_all.py
 ```
 
-The first script downloads the versioned records archive and verifies each file. The second runs offline and checks Tables 1–7, the text comparisons, and the 116 baseline settings and WHOA across five asking costs and three team sizes. The checked values, full-precision differences, and intervals are in [results/paper.json](results/paper.json). For dataset reconstruction, policy replay, and individual figures see [the reproduction guide](docs/REPRODUCE.md). The [release records](https://github.com/zgj19stat/whoa/releases/tag/v1.3.0) contain the decisions and token counts used in the paper.
+The first script downloads the versioned records archives and verifies each file. The second runs offline and checks every numerical table of the paper, the text comparisons, the 116 baseline settings, WHOA across five asking costs and three team sizes, the two MAS of personas and the six online settings. The checked values, full-precision differences, and intervals are in [results/paper.json](results/paper.json). For dataset reconstruction, policy replay, and individual figures see [the reproduction guide](docs/REPRODUCE.md). The [release records](https://github.com/zgj19stat/whoa/releases/tag/v2.0.0) contain the decisions and token counts used in the paper.
 
 ## Data and attribution
 

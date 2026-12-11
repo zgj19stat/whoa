@@ -11,6 +11,6 @@ authors:
     given-names: Xinyou
   - family-names: Zhou
     given-names: Doudou
-version: 1.3.0
+version: 2.0.0
 license: MIT
 repository-code: "https://github.com/zgj19stat/whoa"

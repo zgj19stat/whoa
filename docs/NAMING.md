@@ -15,5 +15,7 @@
 | mmaqa | MM-AQA |
 | debate_csc | CSC |
 | `ds_vote` | Weighted Vote |
+| checker, skeptic, pragmatist, expert, quick, logician | The six personas of Table B.4, in `whoa/personas.json` |
+| middle | Medium feedback, in `whoa/online_feedback.py` |
 
 Frozen random seeds and record keys retain their original spellings. In the setting names, K gives the maximum number of agents a baseline may ask.

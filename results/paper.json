@@ -340,8 +340,7 @@
       "usd_per_1000_tasks": 31.970367761933336,
       "Err": 14.419999999999998,
       "Acc": 81.65333333333334,
-      "PAcc": 65.12,
-      "calls_per_task": 2.3138
+      "PAcc": 65.12
     },
     "30": {
       "R_A": 18.866666666666667,
@@ -349,8 +348,7 @@
       "usd_per_1000_tasks": 39.6321704856,
       "Err": 13.540000000000001,
       "Acc": 82.91333333333333,
-      "PAcc": 66.90666666666667,
-      "calls_per_task": 2.8414
+      "PAcc": 66.90666666666667
     },
     "75": {
       "R_A": 18.453333333333333,
@@ -359,7 +357,6 @@
       "Err": 13.053333333333333,
       "Acc": 83.1,
       "PAcc": 67.2,
-      "calls_per_task": 2.784133333333333,
       "paired_Err": [
         0.3,
         -0.05446574277943271,
@@ -371,7 +368,6 @@
       "R_U": 7.773333333333333,
       "Err": 12.753333333333334,
       "Acc": 83.47333333333333,
-      "calls_per_task": 2.461333333333333,
       "usd_per_1000_tasks": 35.7566125759627,
       "PAcc": 67.94666666666667
     }
@@ -568,6 +564,305 @@
       "a0.15": {
         "R_A": 13.306666666666667,
         "R_U": 25.4
+      }
+    }
+  },
+  "appendix_b4_b5": {
+    "personas": {
+      "gpt-6.1-sol": {
+        "Err": [
+          16.47333333333333,
+          0.20466775244011642
+        ],
+        "Acc": [
+          80.46666666666667,
+          0.19436506316151053
+        ],
+        "PAcc": [
+          62.120000000000005,
+          0.3279566366999679
+        ],
+        "R_A": 23.92,
+        "R_U": 9.026666666666667,
+        "usd_per_1000_tasks": 25.09828821133333,
+        "paired_Err": [
+          3.72,
+          2.7620726949196817,
+          4.512579353910622
+        ],
+        "answerable_withheld": 1573,
+        "all_abstain_tasks": 8182,
+        "all_abstain_reviewed_share": 100.0,
+        "first_agent": {
+          "0": 2492,
+          "1": 2493,
+          "2": 2506,
+          "3": 2509,
+          "4": 2498,
+          "5": 2502
+        }
+      },
+      "claude-opus-5-5": {
+        "Err": [
+          12.813333333333336,
+          0.295897880282295
+        ],
+        "Acc": [
+          83.96,
+          0.2521022720158577
+        ],
+        "PAcc": [
+          69.01333333333334,
+          0.4407065034943589
+        ],
+        "R_A": 16.426666666666666,
+        "R_U": 9.2,
+        "usd_per_1000_tasks": 61.41344,
+        "paired_Err": [
+          0.06,
+          -0.7742008811084452,
+          0.65575407964668
+        ],
+        "paired_R_U": [
+          1.4266666666666667,
+          0.2750336292709174,
+          2.5892419045404322
+        ],
+        "first_agent": {
+          "0": 2492,
+          "1": 2493,
+          "2": 2506,
+          "3": 2509,
+          "4": 2498,
+          "5": 2502
+        },
+        "unanswerable_answered": 690,
+        "unanswerable_answered_by_several": 553
+      }
+    },
+    "six_llms": {
+      "answerable_withheld": 159,
+      "unanswerable_answered": 583,
+      "unanswerable_answered_by_several": 373
+    },
+    "online": {
+      "strong": {
+        "Err": [
+          13.686666666666667,
+          0.5336457418342039
+        ],
+        "Acc": [
+          82.32000000000001,
+          0.49810752966714905
+        ],
+        "PAcc": [
+          65.77333333333334,
+          0.821380951000612
+        ],
+        "R_A": 20.373333333333335,
+        "R_U": 7.0,
+        "usd_per_1000_tasks": 39.21298341156096,
+        "paired_Err": [
+          0.9333333333333333,
+          0.4293687641749571,
+          1.5936900351168781
+        ],
+        "answerable_withheld": 1332,
+        "all_abstain_tasks": 6946,
+        "all_abstain_reviewed_share": 98.50273538727325
+      },
+      "strong_first_300": {
+        "Err": [
+          13.719999999999999,
+          0.34448028487370136
+        ],
+        "Acc": [
+          81.78,
+          0.8617166329806769
+        ],
+        "PAcc": [
+          65.09333333333333,
+          1.491159131533436
+        ],
+        "R_A": 19.026666666666667,
+        "R_U": 8.413333333333334,
+        "usd_per_1000_tasks": 40.38731080463286,
+        "paired_Err": [
+          0.9666666666666667,
+          0.5886372068098438,
+          1.454715611175571
+        ]
+      },
+      "medium": {
+        "Err": [
+          14.566666666666666,
+          0.5602578771323867
+        ],
+        "Acc": [
+          81.36000000000001,
+          0.4751607914988124
+        ],
+        "PAcc": [
+          64.65333333333334,
+          1.0147796695725504
+        ],
+        "R_A": 15.68,
+        "R_U": 13.453333333333333,
+        "usd_per_1000_tasks": 42.995578514533335,
+        "paired_Err": [
+          1.8133333333333332,
+          0.680133831423183,
+          2.640111204738242
+        ]
+      },
+      "medium_first_300": {
+        "Err": [
+          15.173333333333332,
+          1.1079009181530828
+        ],
+        "Acc": [
+          80.53333333333333,
+          1.3435028842544405
+        ],
+        "PAcc": [
+          63.333333333333336,
+          2.1908902300206656
+        ],
+        "R_A": 15.04,
+        "R_U": 15.306666666666667,
+        "usd_per_1000_tasks": 39.69447654223334,
+        "paired_Err": [
+          2.42,
+          1.0493305805805806,
+          3.398438623154176
+        ]
+      },
+      "weak": {
+        "Err": [
+          17.546666666666667,
+          1.2597618822618826
+        ],
+        "Acc": [
+          78.26666666666668,
+          1.2018504251546607
+        ],
+        "PAcc": [
+          59.6,
+          1.5311578770474454
+        ],
+        "R_A": 17.973333333333333,
+        "R_U": 17.12,
+        "usd_per_1000_tasks": 32.2220936250939,
+        "paired_Err": [
+          4.793333333333333,
+          3.335997267759563,
+          5.7545552089756145
+        ]
+      },
+      "weak_first_300": {
+        "Err": [
+          17.386666666666667,
+          0.8454453132981323
+        ],
+        "Acc": [
+          79.38666666666668,
+          0.9221352033912011
+        ],
+        "PAcc": [
+          60.36,
+          1.7830062005251452
+        ],
+        "R_A": 25.6,
+        "R_U": 9.173333333333334,
+        "usd_per_1000_tasks": 19.08682402190878,
+        "paired_Err": [
+          4.633333333333334,
+          3.421044790163729,
+          5.485513309509345
+        ]
+      }
+    },
+    "theta_minus_tau": {
+      "stage1": [
+        6.669787484295872,
+        3.800973369447531,
+        3.9563033082864494,
+        3.6945783115490194,
+        3.4763439269549514,
+        4.254339659150719
+      ],
+      "strong_last": [
+        5.109405288665661,
+        2.6883911794635673,
+        2.330050081549462,
+        2.6675315408741005,
+        2.3649551756603344,
+        2.129839749296242
+      ],
+      "offline_estimator": [
+        3.555279966629315,
+        2.4710035173413543,
+        1.3603550938751667,
+        1.935537361556732,
+        2.0696109868753307,
+        1.5723091124858861
+      ]
+    },
+    "archived": {
+      "description": "Values computed by the experiment from records that are not part of the release archive. Personas: on the 150 profiling pairs, each agent states six times per task. For each agent and task, the share of stances that abstain (answerable tasks) or answer (unanswerable tasks) is taken, and the Pearson correlation of these shares is averaged over the 15 pairs of agents. An unanswerable task has a shared answer when two different agents give the same normalized answer at least once. Online variant: the median posterior after the first two stances abstain, on tasks 1,501 to 3,000 of each stream, pooled over the five repeats, and the profile estimator of the online variant applied once to the deployment records of the first WHOA repeat with all their labels revealed (the 2,993 of 3,000 tasks that closed with feedback).",
+      "personas": {
+        "abstention_correlation": {
+          "six_llms": {
+            "answerable": 0.6257178279758091,
+            "unanswerable": 0.5577912619081142,
+            "profiling_tasks_per_side": 150,
+            "agent_pairs": 15
+          },
+          "gpt-6.1-sol": {
+            "answerable": 0.6489065847235364,
+            "unanswerable": 0.6308999699640367,
+            "profiling_tasks_per_side": 150,
+            "agent_pairs": 15
+          },
+          "claude-opus-5-5": {
+            "answerable": 0.7831038053642907,
+            "unanswerable": 0.7419335095220029,
+            "profiling_tasks_per_side": 150,
+            "agent_pairs": 15
+          }
+        },
+        "shared_answer": {
+          "six_llms": {
+            "unanswerable_tasks": 150,
+            "with_shared_answer": 22
+          },
+          "claude-opus-5-5": {
+            "unanswerable_tasks": 150,
+            "with_shared_answer": 38
+          }
+        }
+      },
+      "online": {
+        "posterior_after_two_abstentions": {
+          "WHOA": {
+            "median": 0.9295058048066848
+          },
+          "strong": {
+            "median": 0.7994979130558119
+          }
+        },
+        "offline_estimator": {
+          "records": 2993,
+          "feedback": "strong",
+          "theta_minus_tau": [
+            3.555279966629315,
+            2.4710035173413543,
+            1.3603550938751667,
+            1.935537361556732,
+            2.0696109868753307,
+            1.5723091124858861
+          ]
+        }
       }
     }
   },
@@ -1218,7 +1513,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "original Err difference",
       "raw": 4.166666666666667,
       "expected": 4.17,
@@ -1226,7 +1521,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "original Err lower",
       "raw": 2.5613965339214237,
       "expected": 2.56,
@@ -1234,7 +1529,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "original Err upper",
       "raw": 5.1901427505572135,
       "expected": 5.19,
@@ -1242,7 +1537,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "original Acc difference",
       "raw": -5.3133333333333335,
       "expected": -5.31,
@@ -1250,7 +1545,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "original Acc lower",
       "raw": -6.311682270065325,
       "expected": -6.31,
@@ -1258,7 +1553,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "original Acc upper",
       "raw": -3.76760036848998,
       "expected": -3.77,
@@ -1266,7 +1561,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "verifier Err difference",
       "raw": 4.94,
       "expected": 4.94,
@@ -1274,7 +1569,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "verifier Err lower",
       "raw": 3.6283560812860176,
       "expected": 3.63,
@@ -1282,7 +1577,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "verifier Err upper",
       "raw": 5.774087667785235,
       "expected": 5.77,
@@ -1290,7 +1585,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "verifier Acc difference",
       "raw": -5.126666666666667,
       "expected": -5.13,
@@ -1298,7 +1593,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "verifier Acc lower",
       "raw": -5.947799085108139,
       "expected": -5.95,
@@ -1306,7 +1601,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "verifier Acc upper",
       "raw": -3.880520865062443,
       "expected": -3.88,
@@ -1314,7 +1609,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "vote Err difference",
       "raw": 4.193333333333333,
       "expected": 4.19,
@@ -1322,7 +1617,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "vote Err lower",
       "raw": 2.9169260574559908,
       "expected": 2.92,
@@ -1330,7 +1625,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "vote Err upper",
       "raw": 5.08899861218016,
       "expected": 5.09,
@@ -1338,7 +1633,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "vote Acc difference",
       "raw": -3.7,
       "expected": -3.7,
@@ -1346,7 +1641,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "vote Acc lower",
       "raw": -4.523768672855952,
       "expected": -4.52,
@@ -1354,7 +1649,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "vote Acc upper",
       "raw": -2.5334971236816877,
       "expected": -2.53,
@@ -1362,7 +1657,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "irt_router Err difference",
       "raw": 2.4066666666666667,
       "expected": 2.41,
@@ -1370,7 +1665,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "irt_router Err lower",
       "raw": 0.22272646253142708,
       "expected": 0.22,
@@ -1378,7 +1673,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "irt_router Err upper",
       "raw": 3.852816139821752,
       "expected": 3.85,
@@ -1386,7 +1681,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "irt_router Acc difference",
       "raw": -2.3,
       "expected": -2.3,
@@ -1394,7 +1689,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "irt_router Acc lower",
       "raw": -3.6503036886872713,
       "expected": -3.65,
@@ -1402,7 +1697,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "irt_router Acc upper",
       "raw": -0.29390756302521126,
       "expected": -0.29,
@@ -1410,7 +1705,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ears Err difference",
       "raw": 2.4066666666666667,
       "expected": 2.41,
@@ -1418,7 +1713,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ears Err lower",
       "raw": 0.22272646253142708,
       "expected": 0.22,
@@ -1426,7 +1721,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ears Err upper",
       "raw": 3.852816139821752,
       "expected": 3.85,
@@ -1434,7 +1729,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ears Acc difference",
       "raw": -2.3,
       "expected": -2.3,
@@ -1442,7 +1737,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ears Acc lower",
       "raw": -3.6503036886872713,
       "expected": -3.65,
@@ -1450,7 +1745,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ears Acc upper",
       "raw": -0.29390756302521126,
       "expected": -0.29,
@@ -1458,7 +1753,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ds_vote Err difference",
       "raw": 3.14,
       "expected": 3.14,
@@ -1466,7 +1761,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ds_vote Err lower",
       "raw": 2.029117184675982,
       "expected": 2.03,
@@ -1474,7 +1769,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ds_vote Err upper",
       "raw": 3.955899675893356,
       "expected": 3.96,
@@ -1482,7 +1777,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ds_vote Acc difference",
       "raw": -2.933333333333333,
       "expected": -2.93,
@@ -1490,7 +1785,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ds_vote Acc lower",
       "raw": -3.6583895223158414,
       "expected": -3.66,
@@ -1498,7 +1793,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "ds_vote Acc upper",
       "raw": -1.898160609615865,
       "expected": -1.9,
@@ -1506,7 +1801,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "mmaqa Err difference",
       "raw": 6.6466666666666665,
       "expected": 6.65,
@@ -1514,7 +1809,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "mmaqa Err lower",
       "raw": 5.488229499313865,
       "expected": 5.49,
@@ -1522,7 +1817,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "mmaqa Err upper",
       "raw": 7.724468993300902,
       "expected": 7.72,
@@ -1530,7 +1825,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "mmaqa Acc difference",
       "raw": -6.3,
       "expected": -6.3,
@@ -1538,7 +1833,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "mmaqa Acc lower",
       "raw": -7.322154605884352,
       "expected": -7.32,
@@ -1546,7 +1841,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "mmaqa Acc upper",
       "raw": -5.014041036341506,
       "expected": -5.01,
@@ -1554,7 +1849,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "debate_csc Err difference",
       "raw": 6.6,
       "expected": 6.6,
@@ -1562,7 +1857,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "debate_csc Err lower",
       "raw": 3.586435109908082,
       "expected": 3.59,
@@ -1570,7 +1865,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "debate_csc Err upper",
       "raw": 8.493873121297305,
       "expected": 8.49,
@@ -1578,7 +1873,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "debate_csc Acc difference",
       "raw": -6.52,
       "expected": -6.52,
@@ -1586,7 +1881,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "debate_csc Acc lower",
       "raw": -8.454860812638065,
       "expected": -8.45,
@@ -1594,7 +1889,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 4",
+      "group": "Table B.2",
       "item": "debate_csc Acc upper",
       "raw": -3.4329295359787593,
       "expected": -3.43,
@@ -1602,7 +1897,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.01 R_A",
       "raw": 17.946666666666665,
       "expected": 17.95,
@@ -1610,7 +1905,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.01 R_U",
       "raw": 7.84,
       "expected": 7.84,
@@ -1618,7 +1913,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.01 Err",
       "raw": 12.893333333333333,
       "expected": 12.89,
@@ -1626,7 +1921,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.01 Acc",
       "raw": 83.41333333333333,
       "expected": 83.41,
@@ -1634,7 +1929,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.01 calls_per_task",
       "raw": 2.6968,
       "expected": 2.7,
@@ -1642,7 +1937,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.01 usd_per_1000_tasks",
       "raw": 38.613946791002355,
       "expected": 38.61,
@@ -1650,7 +1945,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.02 R_A",
       "raw": 17.733333333333334,
       "expected": 17.73,
@@ -1658,7 +1953,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.02 R_U",
       "raw": 7.773333333333333,
       "expected": 7.77,
@@ -1666,7 +1961,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.02 Err",
       "raw": 12.753333333333334,
       "expected": 12.75,
@@ -1674,7 +1969,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.02 Acc",
       "raw": 83.47333333333333,
       "expected": 83.47,
@@ -1682,7 +1977,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.02 calls_per_task",
       "raw": 2.461333333333333,
       "expected": 2.46,
@@ -1690,7 +1985,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.02 usd_per_1000_tasks",
       "raw": 35.7566125759627,
       "expected": 35.76,
@@ -1698,7 +1993,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.03 R_A",
       "raw": 17.746666666666666,
       "expected": 17.75,
@@ -1706,7 +2001,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.03 R_U",
       "raw": 7.946666666666666,
       "expected": 7.95,
@@ -1714,7 +2009,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.03 Err",
       "raw": 12.846666666666666,
       "expected": 12.85,
@@ -1722,7 +2017,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.03 Acc",
       "raw": 83.36,
       "expected": 83.36,
@@ -1730,7 +2025,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.03 calls_per_task",
       "raw": 2.2148,
       "expected": 2.21,
@@ -1738,7 +2033,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.03 usd_per_1000_tasks",
       "raw": 34.13884072183029,
       "expected": 34.14,
@@ -1746,7 +2041,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.04 R_A",
       "raw": 17.786666666666665,
       "expected": 17.79,
@@ -1754,7 +2049,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.04 R_U",
       "raw": 7.84,
       "expected": 7.84,
@@ -1762,7 +2057,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.04 Err",
       "raw": 12.813333333333333,
       "expected": 12.81,
@@ -1770,7 +2065,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.04 Acc",
       "raw": 83.41333333333333,
       "expected": 83.41,
@@ -1778,7 +2073,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.04 calls_per_task",
       "raw": 2.1224,
       "expected": 2.12,
@@ -1786,7 +2081,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.04 usd_per_1000_tasks",
       "raw": 33.24951895125066,
       "expected": 33.25,
@@ -1794,7 +2089,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.05 R_A",
       "raw": 17.746666666666666,
       "expected": 17.75,
@@ -1802,7 +2097,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.05 R_U",
       "raw": 7.866666666666666,
       "expected": 7.87,
@@ -1810,7 +2105,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.05 Err",
       "raw": 12.806666666666667,
       "expected": 12.81,
@@ -1818,7 +2113,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.05 Acc",
       "raw": 83.42666666666666,
       "expected": 83.43,
@@ -1826,7 +2121,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.05 calls_per_task",
       "raw": 2.0652666666666666,
       "expected": 2.07,
@@ -1834,7 +2129,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 5",
+      "group": "Table B.3",
       "item": "0.05 usd_per_1000_tasks",
       "raw": 32.40873197021682,
       "expected": 32.41,
@@ -2130,7 +2425,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "15 pairs R_A",
       "raw": 16.866666666666667,
       "expected": 16.87,
@@ -2138,7 +2433,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "15 pairs R_U",
       "raw": 11.973333333333333,
       "expected": 11.97,
@@ -2146,7 +2441,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "15 pairs Err",
       "raw": 14.419999999999998,
       "expected": 14.42,
@@ -2154,7 +2449,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "15 pairs Acc",
       "raw": 81.65333333333334,
       "expected": 81.65,
@@ -2162,7 +2457,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "15 pairs PAcc",
       "raw": 65.12,
       "expected": 65.12,
@@ -2170,15 +2465,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
-      "item": "15 pairs calls_per_task",
-      "raw": 2.3138,
-      "expected": 2.31,
-      "difference": 0.0038000000000000256,
-      "pass_check": true
-    },
-    {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "15 pairs usd_per_1000_tasks",
       "raw": 31.970367761933336,
       "expected": 31.97,
@@ -2186,7 +2473,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "30 pairs R_A",
       "raw": 18.866666666666667,
       "expected": 18.87,
@@ -2194,7 +2481,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "30 pairs R_U",
       "raw": 8.213333333333333,
       "expected": 8.21,
@@ -2202,7 +2489,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "30 pairs Err",
       "raw": 13.540000000000001,
       "expected": 13.54,
@@ -2210,7 +2497,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "30 pairs Acc",
       "raw": 82.91333333333333,
       "expected": 82.91,
@@ -2218,7 +2505,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "30 pairs PAcc",
       "raw": 66.90666666666667,
       "expected": 66.91,
@@ -2226,15 +2513,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
-      "item": "30 pairs calls_per_task",
-      "raw": 2.8414,
-      "expected": 2.84,
-      "difference": 0.00140000000000029,
-      "pass_check": true
-    },
-    {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "30 pairs usd_per_1000_tasks",
       "raw": 39.6321704856,
       "expected": 39.63,
@@ -2242,7 +2521,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "75 pairs R_A",
       "raw": 18.453333333333333,
       "expected": 18.45,
@@ -2250,7 +2529,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "75 pairs R_U",
       "raw": 7.653333333333333,
       "expected": 7.65,
@@ -2258,7 +2537,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "75 pairs Err",
       "raw": 13.053333333333333,
       "expected": 13.05,
@@ -2266,7 +2545,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "75 pairs Acc",
       "raw": 83.1,
       "expected": 83.1,
@@ -2274,7 +2553,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "75 pairs PAcc",
       "raw": 67.2,
       "expected": 67.2,
@@ -2282,15 +2561,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
-      "item": "75 pairs calls_per_task",
-      "raw": 2.784133333333333,
-      "expected": 2.78,
-      "difference": 0.004133333333333322,
-      "pass_check": true
-    },
-    {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "75 pairs usd_per_1000_tasks",
       "raw": 38.77099060083333,
       "expected": 38.77,
@@ -2298,7 +2569,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "150 pairs R_A",
       "raw": 17.733333333333334,
       "expected": 17.73,
@@ -2306,7 +2577,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "150 pairs R_U",
       "raw": 7.773333333333333,
       "expected": 7.77,
@@ -2314,7 +2585,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "150 pairs Err",
       "raw": 12.753333333333334,
       "expected": 12.75,
@@ -2322,7 +2593,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "150 pairs Acc",
       "raw": 83.47333333333333,
       "expected": 83.47,
@@ -2330,7 +2601,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "150 pairs PAcc",
       "raw": 67.94666666666667,
       "expected": 67.95,
@@ -2338,15 +2609,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 6",
-      "item": "150 pairs calls_per_task",
-      "raw": 2.461333333333333,
-      "expected": 2.46,
-      "difference": 0.0013333333333331865,
-      "pass_check": true
-    },
-    {
-      "group": "Table 6",
+      "group": "Table B.6",
       "item": "150 pairs usd_per_1000_tasks",
       "raw": 35.7566125759627,
       "expected": 35.76,
@@ -2378,7 +2641,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.5, 0.0) R_A",
       "raw": 5.6,
       "expected": 5.6,
@@ -2386,7 +2649,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.5, 0.0) R_U",
       "raw": -3.466666666666667,
       "expected": -3.47,
@@ -2394,7 +2657,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.5, 0.0) Err",
       "raw": 1.0666666666666664,
       "expected": 1.07,
@@ -2402,7 +2665,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.5, 0.0) Acc",
       "raw": -0.9333333333333371,
       "expected": -0.93,
@@ -2410,7 +2673,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.8, 0.0) R_A",
       "raw": 5.433333333333332,
       "expected": 5.43,
@@ -2418,7 +2681,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.8, 0.0) R_U",
       "raw": -3.5666666666666664,
       "expected": -3.57,
@@ -2426,7 +2689,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.8, 0.0) Err",
       "raw": 0.9333333333333336,
       "expected": 0.93,
@@ -2434,7 +2697,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.8, 0.0) Acc",
       "raw": -0.8166666666666629,
       "expected": -0.82,
@@ -2442,7 +2705,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.85, 0.0) R_A",
       "raw": 2.5,
       "expected": 2.5,
@@ -2450,7 +2713,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.85, 0.0) R_U",
       "raw": -1.3333333333333321,
       "expected": -1.33,
@@ -2458,7 +2721,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.85, 0.0) Err",
       "raw": 0.5833333333333339,
       "expected": 0.58,
@@ -2466,7 +2729,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.85, 0.0) Acc",
       "raw": -0.4833333333333343,
       "expected": -0.48,
@@ -2474,7 +2737,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.875, 0.0) R_A",
       "raw": 0.7999999999999989,
       "expected": 0.8,
@@ -2482,7 +2745,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.875, 0.0) R_U",
       "raw": -0.33333333333333215,
       "expected": -0.33,
@@ -2490,7 +2753,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.875, 0.0) Err",
       "raw": 0.2333333333333325,
       "expected": 0.23,
@@ -2498,7 +2761,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.875, 0.0) Acc",
       "raw": -0.25,
       "expected": -0.25,
@@ -2506,7 +2769,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.0) R_A",
       "raw": 0.0,
       "expected": 0,
@@ -2514,7 +2777,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.0) R_U",
       "raw": 0.0,
       "expected": 0,
@@ -2522,7 +2785,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.0) Err",
       "raw": 0.0,
       "expected": 0,
@@ -2530,7 +2793,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.0) Acc",
       "raw": 0.0,
       "expected": 0,
@@ -2538,7 +2801,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.925, 0.0) R_A",
       "raw": -0.13333333333333464,
       "expected": -0.13,
@@ -2546,7 +2809,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.925, 0.0) R_U",
       "raw": 0.0,
       "expected": 0,
@@ -2554,7 +2817,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.925, 0.0) Err",
       "raw": -0.06666666666666643,
       "expected": -0.07,
@@ -2562,7 +2825,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.925, 0.0) Acc",
       "raw": 0.06666666666666288,
       "expected": 0.07,
@@ -2570,7 +2833,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.95, 0.0) R_A",
       "raw": -0.13333333333333464,
       "expected": -0.13,
@@ -2578,7 +2841,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.95, 0.0) R_U",
       "raw": 0.09999999999999964,
       "expected": 0.1,
@@ -2586,7 +2849,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.95, 0.0) Err",
       "raw": -0.016666666666667496,
       "expected": -0.02,
@@ -2594,7 +2857,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.95, 0.0) Acc",
       "raw": 0.0,
       "expected": 0,
@@ -2602,7 +2865,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.99, 0.0) R_A",
       "raw": -0.20000000000000107,
       "expected": -0.2,
@@ -2610,7 +2873,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.99, 0.0) R_U",
       "raw": 0.09999999999999964,
       "expected": 0.1,
@@ -2618,7 +2881,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.99, 0.0) Err",
       "raw": -0.05000000000000071,
       "expected": -0.05,
@@ -2626,7 +2889,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.99, 0.0) Acc",
       "raw": 0.03333333333333144,
       "expected": 0.03,
@@ -2634,7 +2897,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.1) R_A",
       "raw": 0.29999999999999893,
       "expected": 0.3,
@@ -2642,7 +2905,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.1) R_U",
       "raw": -0.40000000000000036,
       "expected": -0.4,
@@ -2650,7 +2913,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.1) Err",
       "raw": -0.05000000000000071,
       "expected": -0.05,
@@ -2658,7 +2921,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.1) Acc",
       "raw": 0.04999999999999716,
       "expected": 0.05,
@@ -2666,7 +2929,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.2) R_A",
       "raw": 0.4333333333333318,
       "expected": 0.43,
@@ -2674,7 +2937,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.2) R_U",
       "raw": -0.5999999999999996,
       "expected": -0.6,
@@ -2682,7 +2945,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.2) Err",
       "raw": -0.08333333333333393,
       "expected": -0.08,
@@ -2690,7 +2953,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.2) Acc",
       "raw": 0.0833333333333286,
       "expected": 0.08,
@@ -2698,7 +2961,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.3) R_A",
       "raw": 0.6999999999999993,
       "expected": 0.7,
@@ -2706,7 +2969,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.3) R_U",
       "raw": -0.7999999999999989,
       "expected": -0.8,
@@ -2714,7 +2977,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.3) Err",
       "raw": -0.05000000000000071,
       "expected": -0.05,
@@ -2722,7 +2985,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.3) Acc",
       "raw": 0.04999999999999716,
       "expected": 0.05,
@@ -2730,7 +2993,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.4) R_A",
       "raw": 0.8666666666666654,
       "expected": 0.87,
@@ -2738,7 +3001,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.4) R_U",
       "raw": -1.0,
       "expected": -1,
@@ -2746,7 +3009,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.4) Err",
       "raw": -0.06666666666666643,
       "expected": -0.07,
@@ -2754,7 +3017,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 7",
+      "group": "Table B.7",
       "item": "(0.9, 0.4) Acc",
       "raw": 0.06666666666666288,
       "expected": 0.07,
@@ -3066,7 +3329,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-2 kept",
       "raw": 45,
       "expected": 45,
@@ -3074,7 +3337,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-2 removed",
       "raw": 5,
       "expected": 5,
@@ -3082,7 +3345,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-2 added",
       "raw": 5,
       "expected": 5,
@@ -3090,7 +3353,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-3 kept",
       "raw": 40,
       "expected": 40,
@@ -3098,7 +3361,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-3 removed",
       "raw": 10,
       "expected": 10,
@@ -3106,7 +3369,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-3 added",
       "raw": 10,
       "expected": 10,
@@ -3114,7 +3377,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-4 kept",
       "raw": 42,
       "expected": 42,
@@ -3122,7 +3385,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-4 removed",
       "raw": 8,
       "expected": 8,
@@ -3130,7 +3393,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "cal-4 added",
       "raw": 8,
       "expected": 8,
@@ -3138,7 +3401,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-2 kept",
       "raw": 437,
       "expected": 437,
@@ -3146,7 +3409,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-2 removed",
       "raw": 63,
       "expected": 63,
@@ -3154,7 +3417,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-2 added",
       "raw": 63,
       "expected": 63,
@@ -3162,7 +3425,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-3 kept",
       "raw": 371,
       "expected": 371,
@@ -3170,7 +3433,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-3 removed",
       "raw": 129,
       "expected": 129,
@@ -3178,7 +3441,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-3 added",
       "raw": 129,
       "expected": 129,
@@ -3186,7 +3449,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-4 kept",
       "raw": 403,
       "expected": 403,
@@ -3194,7 +3457,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-4 removed",
       "raw": 97,
       "expected": 97,
@@ -3202,7 +3465,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "eval-4 added",
       "raw": 97,
       "expected": 97,
@@ -3210,7 +3473,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "Total kept",
       "raw": 1338,
       "expected": 1338,
@@ -3218,7 +3481,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "Total removed",
       "raw": 312,
       "expected": 312,
@@ -3226,7 +3489,7 @@
       "pass_check": true
     },
     {
-      "group": "Table 3",
+      "group": "Table B.1",
       "item": "Total added",
       "raw": 312,
       "expected": 312,
@@ -3287,6 +3550,790 @@
       "raw": 24,
       "expected": 24,
       "difference": 0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 R_A",
+      "raw": 23.92,
+      "expected": 23.92,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 R_U",
+      "raw": 9.026666666666667,
+      "expected": 9.03,
+      "difference": -0.003333333333332078,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 Err",
+      "raw": 16.47333333333333,
+      "expected": 16.47,
+      "difference": 0.0033333333333303017,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 Acc",
+      "raw": 80.46666666666667,
+      "expected": 80.47,
+      "difference": -0.0033333333333303017,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 PAcc",
+      "raw": 62.120000000000005,
+      "expected": 62.12,
+      "difference": 7.105427357601002e-15,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 USD per 1,000 tasks",
+      "raw": 25.09828821133333,
+      "expected": 25.1,
+      "difference": -0.0017117886666717652,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 Err difference",
+      "raw": 3.72,
+      "expected": 3.72,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 Err lower",
+      "raw": 2.7620726949196817,
+      "expected": 2.76,
+      "difference": 0.0020726949196818722,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "gpt-6.1-sol x 6 Err upper",
+      "raw": 4.512579353910622,
+      "expected": 4.51,
+      "difference": 0.0025793539106224728,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 R_A",
+      "raw": 16.426666666666666,
+      "expected": 16.43,
+      "difference": -0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 R_U",
+      "raw": 9.2,
+      "expected": 9.2,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 Err",
+      "raw": 12.813333333333336,
+      "expected": 12.81,
+      "difference": 0.0033333333333356308,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 Acc",
+      "raw": 83.96,
+      "expected": 83.96,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 PAcc",
+      "raw": 69.01333333333334,
+      "expected": 69.01,
+      "difference": 0.0033333333333303017,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 USD per 1,000 tasks",
+      "raw": 61.41344,
+      "expected": 61.41,
+      "difference": 0.0034400000000047726,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 Err difference",
+      "raw": 0.06,
+      "expected": 0.06,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 Err lower",
+      "raw": -0.7742008811084452,
+      "expected": -0.77,
+      "difference": -0.004200881108445187,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.5",
+      "item": "claude-opus-5-5 x 6 Err upper",
+      "raw": 0.65575407964668,
+      "expected": 0.66,
+      "difference": -0.004245920353320054,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 x 6 R_U difference",
+      "raw": 1.4266666666666667,
+      "expected": 1.43,
+      "difference": -0.0033333333333331883,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 x 6 R_U lower",
+      "raw": 0.2750336292709174,
+      "expected": 0.28,
+      "difference": -0.004966370729082625,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 x 6 R_U upper",
+      "raw": 2.5892419045404322,
+      "expected": 2.59,
+      "difference": -0.0007580954595676204,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 x 6 running cost over six LLMs",
+      "raw": 1.7175407728998648,
+      "expected": 1.7,
+      "difference": 0.017540772899864887,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "gpt-6.1-sol x 6 largest deviation from one sixth of first stances",
+      "raw": 0.0006000000000000172,
+      "expected": 0,
+      "difference": 0.0006000000000000172,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 x 6 largest deviation from one sixth of first stances",
+      "raw": 0.0006000000000000172,
+      "expected": 0,
+      "difference": 0.0006000000000000172,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "answers withheld on answerable tasks, gpt-6.1-sol x 6",
+      "raw": 1573,
+      "expected": 1573,
+      "difference": 0,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "answers withheld on answerable tasks, six LLMs",
+      "raw": 159,
+      "expected": 159,
+      "difference": 0,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "answers delivered on unanswerable tasks, claude-opus-5-5 x 6",
+      "raw": 690,
+      "expected": 690,
+      "difference": 0,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "share of these with two or more answering agents, claude-opus-5-5 x 6",
+      "raw": 80.14492753623189,
+      "expected": 80,
+      "difference": 0.14492753623189003,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "answers delivered on unanswerable tasks, six LLMs",
+      "raw": 583,
+      "expected": 583,
+      "difference": 0,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "share of these with two or more answering agents, six LLMs",
+      "raw": 63.97941680960549,
+      "expected": 64,
+      "difference": -0.020583190394511064,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "gpt-6.1-sol abstention correlation, answerable",
+      "raw": 0.6489065847235364,
+      "expected": 0.65,
+      "difference": -0.0010934152764636718,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "gpt-6.1-sol abstention correlation, unanswerable",
+      "raw": 0.6308999699640367,
+      "expected": 0.63,
+      "difference": 0.0008999699640367398,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 abstention correlation, answerable",
+      "raw": 0.7831038053642907,
+      "expected": 0.78,
+      "difference": 0.0031038053642906682,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 abstention correlation, unanswerable",
+      "raw": 0.7419335095220029,
+      "expected": 0.74,
+      "difference": 0.0019335095220028853,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "six_llms abstention correlation, answerable",
+      "raw": 0.6257178279758091,
+      "expected": 0.63,
+      "difference": -0.0042821720241909,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "six_llms abstention correlation, unanswerable",
+      "raw": 0.5577912619081142,
+      "expected": 0.56,
+      "difference": -0.00220873809188582,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "claude-opus-5-5 shared answers on unanswerable profiling tasks",
+      "raw": 25.333333333333332,
+      "expected": 25.3,
+      "difference": 0.03333333333333144,
+      "pass_check": true
+    },
+    {
+      "group": "B.4",
+      "item": "six_llms shared answers on unanswerable profiling tasks",
+      "raw": 14.666666666666666,
+      "expected": 14.7,
+      "difference": -0.033333333333333215,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong R_A",
+      "raw": 20.373333333333335,
+      "expected": 20.37,
+      "difference": 0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong R_U",
+      "raw": 7.0,
+      "expected": 7.0,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong Err",
+      "raw": 13.686666666666667,
+      "expected": 13.69,
+      "difference": -0.003333333333332078,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong Acc",
+      "raw": 82.32000000000001,
+      "expected": 82.32,
+      "difference": 1.4210854715202004e-14,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong PAcc",
+      "raw": 65.77333333333334,
+      "expected": 65.77,
+      "difference": 0.0033333333333445125,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong USD per 1,000 tasks",
+      "raw": 39.21298341156096,
+      "expected": 39.21,
+      "difference": 0.002983411560961713,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong Err difference",
+      "raw": 0.9333333333333333,
+      "expected": 0.93,
+      "difference": 0.0033333333333332993,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong Err lower",
+      "raw": 0.4293687641749571,
+      "expected": 0.43,
+      "difference": -0.0006312358250428751,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong Err upper",
+      "raw": 1.5936900351168781,
+      "expected": 1.59,
+      "difference": 0.003690035116878043,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 R_A",
+      "raw": 19.026666666666667,
+      "expected": 19.03,
+      "difference": -0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 R_U",
+      "raw": 8.413333333333334,
+      "expected": 8.41,
+      "difference": 0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 Err",
+      "raw": 13.719999999999999,
+      "expected": 13.72,
+      "difference": -1.7763568394002505e-15,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 Acc",
+      "raw": 81.78,
+      "expected": 81.78,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 PAcc",
+      "raw": 65.09333333333333,
+      "expected": 65.09,
+      "difference": 0.0033333333333303017,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 USD per 1,000 tasks",
+      "raw": 40.38731080463286,
+      "expected": 40.39,
+      "difference": -0.0026891953671395186,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 Err difference",
+      "raw": 0.9666666666666667,
+      "expected": 0.97,
+      "difference": -0.0033333333333332993,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 Err lower",
+      "raw": 0.5886372068098438,
+      "expected": 0.59,
+      "difference": -0.0013627931901561974,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "strong_first_300 Err upper",
+      "raw": 1.454715611175571,
+      "expected": 1.45,
+      "difference": 0.004715611175571066,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium R_A",
+      "raw": 15.68,
+      "expected": 15.68,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium R_U",
+      "raw": 13.453333333333333,
+      "expected": 13.45,
+      "difference": 0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium Err",
+      "raw": 14.566666666666666,
+      "expected": 14.57,
+      "difference": -0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium Acc",
+      "raw": 81.36000000000001,
+      "expected": 81.36,
+      "difference": 1.4210854715202004e-14,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium PAcc",
+      "raw": 64.65333333333334,
+      "expected": 64.65,
+      "difference": 0.0033333333333303017,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium USD per 1,000 tasks",
+      "raw": 42.995578514533335,
+      "expected": 43.0,
+      "difference": -0.004421485466664876,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium Err difference",
+      "raw": 1.8133333333333332,
+      "expected": 1.81,
+      "difference": 0.0033333333333331883,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium Err lower",
+      "raw": 0.680133831423183,
+      "expected": 0.68,
+      "difference": 0.0001338314231829063,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium Err upper",
+      "raw": 2.640111204738242,
+      "expected": 2.64,
+      "difference": 0.00011120473824188792,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 R_A",
+      "raw": 15.04,
+      "expected": 15.04,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 R_U",
+      "raw": 15.306666666666667,
+      "expected": 15.31,
+      "difference": -0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 Err",
+      "raw": 15.173333333333332,
+      "expected": 15.17,
+      "difference": 0.003333333333332078,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 Acc",
+      "raw": 80.53333333333333,
+      "expected": 80.53,
+      "difference": 0.0033333333333303017,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 PAcc",
+      "raw": 63.333333333333336,
+      "expected": 63.33,
+      "difference": 0.003333333333337407,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 USD per 1,000 tasks",
+      "raw": 39.69447654223334,
+      "expected": 39.69,
+      "difference": 0.004476542233341263,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 Err difference",
+      "raw": 2.42,
+      "expected": 2.42,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 Err lower",
+      "raw": 1.0493305805805806,
+      "expected": 1.05,
+      "difference": -0.000669419419419448,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "medium_first_300 Err upper",
+      "raw": 3.398438623154176,
+      "expected": 3.4,
+      "difference": -0.0015613768458240251,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak R_A",
+      "raw": 17.973333333333333,
+      "expected": 17.97,
+      "difference": 0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak R_U",
+      "raw": 17.12,
+      "expected": 17.12,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak Err",
+      "raw": 17.546666666666667,
+      "expected": 17.55,
+      "difference": -0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak Acc",
+      "raw": 78.26666666666668,
+      "expected": 78.27,
+      "difference": -0.003333333333316091,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak PAcc",
+      "raw": 59.6,
+      "expected": 59.6,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak USD per 1,000 tasks",
+      "raw": 32.2220936250939,
+      "expected": 32.22,
+      "difference": 0.0020936250938987655,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak Err difference",
+      "raw": 4.793333333333333,
+      "expected": 4.79,
+      "difference": 0.0033333333333329662,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak Err lower",
+      "raw": 3.335997267759563,
+      "expected": 3.34,
+      "difference": -0.0040027322404370125,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak Err upper",
+      "raw": 5.7545552089756145,
+      "expected": 5.75,
+      "difference": 0.004555208975614455,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 R_A",
+      "raw": 25.6,
+      "expected": 25.6,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 R_U",
+      "raw": 9.173333333333334,
+      "expected": 9.17,
+      "difference": 0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 Err",
+      "raw": 17.386666666666667,
+      "expected": 17.39,
+      "difference": -0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 Acc",
+      "raw": 79.38666666666668,
+      "expected": 79.39,
+      "difference": -0.003333333333316091,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 PAcc",
+      "raw": 60.36,
+      "expected": 60.36,
+      "difference": 0.0,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 USD per 1,000 tasks",
+      "raw": 19.08682402190878,
+      "expected": 19.09,
+      "difference": -0.0031759780912210545,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 Err difference",
+      "raw": 4.633333333333334,
+      "expected": 4.63,
+      "difference": 0.0033333333333338544,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 Err lower",
+      "raw": 3.421044790163729,
+      "expected": 3.42,
+      "difference": 0.001044790163728937,
+      "pass_check": true
+    },
+    {
+      "group": "Table B.9",
+      "item": "weak_first_300 Err upper",
+      "raw": 5.485513309509345,
+      "expected": 5.49,
+      "difference": -0.0044866904906548655,
+      "pass_check": true
+    },
+    {
+      "group": "B.5",
+      "item": "Claude Opus 5.5 theta minus tau, Stage 1",
+      "raw": 6.669787484295872,
+      "expected": 6.67,
+      "difference": -0.0002125157041277248,
+      "pass_check": true
+    },
+    {
+      "group": "B.5",
+      "item": "Claude Opus 5.5 theta minus tau, last re-estimation with strong feedback",
+      "raw": 5.109405288665661,
+      "expected": 5.11,
+      "difference": -0.000594711334339415,
+      "pass_check": true
+    },
+    {
+      "group": "B.5",
+      "item": "offline estimator theta minus tau, minimum",
+      "raw": 1.3603550938751667,
+      "expected": 1.36,
+      "difference": 0.0003550938751666344,
+      "pass_check": true
+    },
+    {
+      "group": "B.5",
+      "item": "offline estimator theta minus tau, maximum",
+      "raw": 3.555279966629315,
+      "expected": 3.56,
+      "difference": -0.004720033370685162,
+      "pass_check": true
+    },
+    {
+      "group": "B.5",
+      "item": "median posterior after two abstentions, strong",
+      "raw": 0.7994979130558119,
+      "expected": 0.8,
+      "difference": -0.0005020869441881848,
+      "pass_check": true
+    },
+    {
+      "group": "B.5",
+      "item": "median posterior after two abstentions, WHOA",
+      "raw": 0.9295058048066848,
+      "expected": 0.93,
+      "difference": -0.0004941951933152833,
       "pass_check": true
     }
   ]

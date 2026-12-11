@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 
 from baselines.mmaqa_csc import conformal_thresholds, csc_outcomes, mmaqa_outcomes
 from scripts.appendix_b4 import size_ablation, verify_profiling_subsets, threshold_sensitivity
+from scripts.appendix_b4_b5 import PERSONAS, personas_and_online
 from scripts.running_cost import metered_cost, per_thousand
 
 
@@ -236,12 +237,13 @@ def main(root, coordinates):
                     csc_thresholds={setting: dict(R_A=totals["debate_csc",setting][0]/75,
                                                   R_U=totals["debate_csc",setting][1]/75)
                                     for setting in ("a0.05","a0.15")})
-    size_rows["150"] = {k:base[k] for k in ("R_A","R_U","Err","Acc","calls_per_task","usd_per_1000_tasks")}
+    size_rows["150"] = {k:base[k] for k in ("R_A","R_U","Err","Acc","usd_per_1000_tasks")}
     size_rows["150"]["PAcc"] = table1["WHOA"]["PAcc"][0]
+    extended = personas_and_online(root, read, stream, flags, bootstrap, meta, ref, fidx, m, n_f, rates)
     return dict(table1=table1, table2=dict(sorted(teams.items())), table4=table4, table5=table5,
                 table6=size_rows, sensitivity=threshold_sensitivity(root/"results/threshold_grid.csv"),
                 profiling_usd={arm:metered_cost(rates,v) for arm,v in billing["profiling"].items()},
-                appendix=appendix)
+                appendix=appendix, appendix_b4_b5=extended)
 
 
 def exploratory(repository):
@@ -317,13 +319,13 @@ def verify_expected(result):
     for arm, expected in paired_expected.items():
         for i,metric in enumerate(("Err","Acc")):
             for j,stat in enumerate(("difference","lower","upper")):
-                check("Table 4",f"{arm} {metric} {stat}",result["table4"][arm][metric][j],expected[3*i+j])
+                check("Table B.2",f"{arm} {metric} {stat}",result["table4"][arm][metric][j],expected[3*i+j])
     asking_cost_expected = {"0.01":[17.95,7.84,12.89,83.41,2.70,38.61],"0.02":[17.73,7.77,12.75,83.47,2.46,35.76],
           "0.03":[17.75,7.95,12.85,83.36,2.21,34.14],"0.04":[17.79,7.84,12.81,83.41,2.12,33.25],
           "0.05":[17.75,7.87,12.81,83.43,2.07,32.41]}
     for price, expected in asking_cost_expected.items():
         for metric, target in zip(("R_A","R_U","Err","Acc","calls_per_task","usd_per_1000_tasks"),expected):
-            check("Table 5",f"{price} {metric}",result["table5"][price][metric],target)
+            check("Table B.3",f"{price} {metric}",result["table5"][price][metric],target)
     a=result["appendix"]
     for arm,metric,expected in [("irt_router","R_U",[10.83,7.22,13.27]),("ears","R_A",[8.48,5.36,10.60]),
                                 ("ears","R_U",[4.19,3.14,5.49]),("ds_vote","R_U",[8.51,6.77,9.89]),
@@ -342,12 +344,12 @@ def verify_expected(result):
     for setting,targets in (("a0.05", (42.44,8.57)), ("a0.15", (13.31,25.40))):
         for metric,target in zip(("R_A","R_U"), targets):
             check("B.3", f"CSC {setting} {metric}", a["csc_thresholds"][setting][metric], target)
-    for size,targets in {"15":[16.87,11.97,14.42,81.65,65.12,2.31,31.97],
-                         "30":[18.87,8.21,13.54,82.91,66.91,2.84,39.63],
-                         "75":[18.45,7.65,13.05,83.10,67.20,2.78,38.77],
-                         "150":[17.73,7.77,12.75,83.47,67.95,2.46,35.76]}.items():
-        for metric,target in zip(("R_A","R_U","Err","Acc","PAcc","calls_per_task","usd_per_1000_tasks"),targets):
-            check("Table 6", f"{size} pairs {metric}", result["table6"][size][metric], target)
+    for size,targets in {"15":[16.87,11.97,14.42,81.65,65.12,31.97],
+                         "30":[18.87,8.21,13.54,82.91,66.91,39.63],
+                         "75":[18.45,7.65,13.05,83.10,67.20,38.77],
+                         "150":[17.73,7.77,12.75,83.47,67.95,35.76]}.items():
+        for metric,target in zip(("R_A","R_U","Err","Acc","PAcc","usd_per_1000_tasks"),targets):
+            check("Table B.6", f"{size} pairs {metric}", result["table6"][size][metric], target)
     for label,raw,target in zip(("difference","lower","upper"), result["table6"]["75"]["paired_Err"], (.30,-.05,.60)):
         check("B.4", f"75 pairs Err {label}", raw, target)
     targets = {(0.50,0):(5.60,-3.47,1.07,-.93), (.80,0):(5.43,-3.57,.93,-.82),
@@ -359,7 +361,7 @@ def verify_expected(result):
     for row in sensitivity["table7"]:
         point = row["mark"],row["gain"]
         for metric,target in zip(("R_A","R_U","Err","Acc"),targets[point]):
-            check("Table 7", f"{point} {metric}", row[metric], target)
+            check("Table B.7", f"{point} {metric}", row[metric], target)
     assert round(max(sensitivity["max_Err_reduction"],sensitivity["max_Acc_increase"]),2) <= .13
     for size, target in {"4": [15.51,.13,80.13,.13,61.92,.31,15.80,22.37,8.65],
                          "6": [12.75,.47,83.47,.46,67.95,.66,35.76,17.73,7.77],
@@ -387,13 +389,71 @@ def verify_expected(result):
     for group, expected in {"cal-2":[45,5,5],"cal-3":[40,10,10],"cal-4":[42,8,8],"eval-2":[437,63,63],
                            "eval-3":[371,129,129],"eval-4":[403,97,97]}.items():
         for field,value,target in zip(("kept","removed","added"),counts["table3"][group],expected):
-            check("Table 3",group+" "+field,value,target,0)
+            check("Table B.1",group+" "+field,value,target,0)
     for field,i,target in [("kept",0,1338),("removed",1,312),("added",2,312)]:
-        check("Table 3","Total "+field,sum(row[i] for row in counts["table3"].values()),target,0)
+        check("Table B.1","Total "+field,sum(row[i] for row in counts["table3"].values()),target,0)
     for key,target in [("original",1650),("flagged",1131),("candidates",371),("added",312),("added_dev",8)]:
         check("B.1",key,counts[key],target,0)
     for i,target in enumerate([288,24]):
         check("B.1",("Answerable missing fact","Unanswerable supported answer")[i],counts["reasons"][i],target,0)
+    extended = result["appendix_b4_b5"]
+    labels = ("R_A", "R_U", "Err", "Acc", "PAcc", "USD per 1,000 tasks", "Err difference", "Err lower", "Err upper")
+    def table_values(row):
+        return [row["R_A"], row["R_U"], row["Err"][0], row["Acc"][0], row["PAcc"][0], row["usd_per_1000_tasks"], *row["paired_Err"]]
+    for name, targets in {"gpt-6.1-sol": [23.92, 9.03, 16.47, 80.47, 62.12, 25.10, 3.72, 2.76, 4.51],
+                          "claude-opus-5-5": [16.43, 9.20, 12.81, 83.96, 69.01, 61.41, .06, -.77, .66]}.items():
+        for label, raw, target in zip(labels, table_values(extended["personas"][name]), targets):
+            check("Table B.5", f"{name} x 6 {label}", raw, target)
+    sol, opus, six = extended["personas"]["gpt-6.1-sol"], extended["personas"]["claude-opus-5-5"], extended["six_llms"]
+    for label, raw, target in zip(("difference", "lower", "upper"), opus["paired_R_U"], (1.43, .28, 2.59)):
+        check("B.4", f"claude-opus-5-5 x 6 R_U {label}", raw, target)
+    check("B.4", "claude-opus-5-5 x 6 running cost over six LLMs",
+          opus["usd_per_1000_tasks"]/result["table5"]["0.02"]["usd_per_1000_tasks"], 1.7, .05)
+    for name in PERSONAS:
+        first = extended["personas"][name]["first_agent"]
+        assert len(first) == 6 and sum(first.values()) == 15000
+        check("B.4", f"{name} x 6 largest deviation from one sixth of first stances",
+              max(abs(n/15000-1/6) for n in first.values()), 0, .005)
+    check("B.4", "answers withheld on answerable tasks, gpt-6.1-sol x 6", sol["answerable_withheld"], 1573, 0)
+    assert sol["all_abstain_reviewed_share"] > 50  # most tasks on which every stance abstains go to a formal review
+    check("B.4", "answers withheld on answerable tasks, six LLMs", six["answerable_withheld"], 159, 0)
+    for label, row, runs, share in (("claude-opus-5-5 x 6", opus, 690, 80), ("six LLMs", six, 583, 64)):
+        check("B.4", f"answers delivered on unanswerable tasks, {label}", row["unanswerable_answered"], runs, 0)
+        check("B.4", f"share of these with two or more answering agents, {label}",
+              100*row["unanswerable_answered_by_several"]/row["unanswerable_answered"], share, .5)
+    archived = extended["archived"]["personas"]
+    for team, targets in {"gpt-6.1-sol": (.65, .63), "claude-opus-5-5": (.78, .74), "six_llms": (.63, .56)}.items():
+        for side, target in zip(("answerable", "unanswerable"), targets):
+            check("B.4", f"{team} abstention correlation, {side}", archived["abstention_correlation"][team][side], target, .005)
+    for team, target in (("claude-opus-5-5", 25.3), ("six_llms", 14.7)):
+        shared = archived["shared_answer"][team]
+        check("B.4", f"{team} shared answers on unanswerable profiling tasks",
+              100*shared["with_shared_answer"]/shared["unanswerable_tasks"], target, .05)
+    online = extended["online"]
+    for name, targets in {"strong": [20.37, 7.00, 13.69, 82.32, 65.77, 39.21, .93, .43, 1.59],
+                          "strong_first_300": [19.03, 8.41, 13.72, 81.78, 65.09, 40.39, .97, .59, 1.45],
+                          "medium": [15.68, 13.45, 14.57, 81.36, 64.65, 43.00, 1.81, .68, 2.64],
+                          "medium_first_300": [15.04, 15.31, 15.17, 80.53, 63.33, 39.69, 2.42, 1.05, 3.40],
+                          "weak": [17.97, 17.12, 17.55, 78.27, 59.60, 32.22, 4.79, 3.34, 5.75],
+                          "weak_first_300": [25.60, 9.17, 17.39, 79.39, 60.36, 19.09, 4.63, 3.42, 5.49]}.items():
+        for label, raw, target in zip(labels, table_values(online[name]), targets):
+            check("Table B.9", f"{name} {label}", raw, target)
+    baselines = [row for arm, row in result["table1"].items() if arm != "WHOA"]
+    for name in ("strong", "strong_first_300"):
+        row = online[name]
+        assert row["Err"][0] < min(b["Err"][0] for b in baselines)
+        assert row["Acc"][0] > max(b["Acc"][0] for b in baselines) and row["PAcc"][0] > max(b["PAcc"][0] for b in baselines)
+    strong = online["strong"]
+    assert strong["all_abstain_reviewed_share"] > 50 and strong["answerable_withheld"] > six["answerable_withheld"]
+    gaps = extended["theta_minus_tau"]
+    check("B.5", "Claude Opus 5.5 theta minus tau, Stage 1", gaps["stage1"][0], 6.67)
+    check("B.5", "Claude Opus 5.5 theta minus tau, last re-estimation with strong feedback", gaps["strong_last"][0], 5.11)
+    assert all(1 <= a-b <= 3 for a, b in zip(gaps["stage1"], gaps["strong_last"]))
+    check("B.5", "offline estimator theta minus tau, minimum", min(gaps["offline_estimator"]), 1.36)
+    check("B.5", "offline estimator theta minus tau, maximum", max(gaps["offline_estimator"]), 3.56)
+    medians = extended["archived"]["online"]["posterior_after_two_abstentions"]
+    for name, target in (("strong", .80), ("WHOA", .93)):
+        check("B.5", f"median posterior after two abstentions, {name}", medians[name]["median"], target, .005)
     return checked
 
 

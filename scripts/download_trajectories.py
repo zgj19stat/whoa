@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = "https://github.com/zgj19stat/whoa/releases/download/v1.3.0/"
+URL = "https://github.com/zgj19stat/whoa/releases/download/v2.0.0/"
 
 
 def digest(path):
