@@ -62,6 +62,10 @@ Six personas of one LLM do not replace six LLMs. With six personas of GPT-6.1 So
 
 Without profiling tasks, the online variant of WHOA estimates its parameters during deployment by the EM algorithm from feedback on whether each closed task is answerable. It reaches an Err of 13.69%, or 13.72% when this feedback stops after the first 300 tasks, and both settings outperform every baseline in Err, Acc and PAcc. Appendix B.5 also reports medium and weak feedback. [Estimator](whoa/online_em.py) · [Feedback levels](whoa/online_feedback.py) · [Reproduction details](docs/REPRODUCE.md#personas-and-online-estimation)
 
+### One profile shared by the six agents
+
+This experiment supplements version 2 of the paper. When Stage 1 fits a single profile for all six agents, Err rises by 1.16% (paired 95% interval 0.59% to 1.61%) and over-abstention by 2.41%, with 40% more tokens per task. [Setup, results and records](supplement/shared_profile/README.md)
+
 ## Reproduce the paper
 
 Install Python, the packages below, and the `zstd` command. The numerical reproduction was tested with Python 3.9.1. From this checkout, run:
