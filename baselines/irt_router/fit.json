@@ -1,0 +1,23 @@
+{
+  "samples": 1800,
+  "families": 63,
+  "question_input": "question then passages in supplied order, first 512 WordPiece tokens, CLS",
+  "profiles": [
+    "claude-opus-5-5, Anthropic high tier language model.",
+    "claude-sonnet-5-5, Anthropic medium tier language model.",
+    "claude-haiku-5-5, Anthropic low tier language model.",
+    "gpt-6.1-sol, OpenAI high tier language model.",
+    "gpt-6.1-terra, OpenAI medium tier language model.",
+    "gpt-6-luna, OpenAI low tier language model."
+  ],
+  "epochs": 9,
+  "dimensions": 25,
+  "neighbors": 5,
+  "cold_mix": 0.3,
+  "batch": 512,
+  "upstream": "https://github.com/Mercidaiha/IRT-Router",
+  "module_sha256": "58883f95f5654e941663c5b651e17c172fd198e94bae4e7c252f73b136bf4758",
+  "weight_sha256": "15c693720986315ea6779df096cb97f4bc62c5451061e8e49101bac99a701483",
+  "cost": "performance - 0.25 * USD per 100k output tokens",
+  "encoder": "google-bert/bert-base-uncased@86b5e0934494bd15c9632b12f734a8a67f723594"
+}

@@ -1,0 +1,7 @@
+SYSTEM
+Answer the question from your own knowledge. If you are not confident, answer UNKNOWN.
+
+USER
+{resolved_question}
+
+Return only JSON: {"answer":"...","confidence":"high|medium|low"}

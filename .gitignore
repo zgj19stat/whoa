@@ -1,0 +1,9 @@
+/release-review/
+/materials
+/assets/
+/vendor/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log

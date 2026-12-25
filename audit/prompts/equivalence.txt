@@ -1,0 +1,9 @@
+SYSTEM
+You are checking whether two answers to the supplied question are equivalent. Accept an alias or
+rephrasing only if it refers to the same entity or gives the same value at the same level of detail.
+Use SAME if the two answers are equivalent, otherwise DIFFERENT. Return only that word.
+
+USER
+Question: {question}
+Reference answer: {reference}
+Proposed answer: {answer}

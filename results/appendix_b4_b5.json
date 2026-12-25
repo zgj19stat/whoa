@@ -1,0 +1,57 @@
+{
+  "description": "Values computed by the experiment from records that are not part of the release archive. Personas: on the 150 profiling pairs, each agent states six times per task. For each agent and task, the share of stances that abstain (answerable tasks) or answer (unanswerable tasks) is taken, and the Pearson correlation of these shares is averaged over the 15 pairs of agents. An unanswerable task has a shared answer when two different agents give the same normalized answer at least once. Online variant: the median posterior after the first two stances abstain, on tasks 1,501 to 3,000 of each stream, pooled over the five repeats, and the profile estimator of the online variant applied once to the deployment records of the first WHOA repeat with all their labels revealed (the 2,993 of 3,000 tasks that closed with feedback).",
+  "personas": {
+    "abstention_correlation": {
+      "six_llms": {
+        "answerable": 0.6257178279758091,
+        "unanswerable": 0.5577912619081142,
+        "profiling_tasks_per_side": 150,
+        "agent_pairs": 15
+      },
+      "gpt-6.1-sol": {
+        "answerable": 0.6489065847235364,
+        "unanswerable": 0.6308999699640367,
+        "profiling_tasks_per_side": 150,
+        "agent_pairs": 15
+      },
+      "claude-opus-5-5": {
+        "answerable": 0.7831038053642907,
+        "unanswerable": 0.7419335095220029,
+        "profiling_tasks_per_side": 150,
+        "agent_pairs": 15
+      }
+    },
+    "shared_answer": {
+      "six_llms": {
+        "unanswerable_tasks": 150,
+        "with_shared_answer": 22
+      },
+      "claude-opus-5-5": {
+        "unanswerable_tasks": 150,
+        "with_shared_answer": 38
+      }
+    }
+  },
+  "online": {
+    "posterior_after_two_abstentions": {
+      "WHOA": {
+        "median": 0.9295058048066848
+      },
+      "strong": {
+        "median": 0.7994979130558119
+      }
+    },
+    "offline_estimator": {
+      "records": 2993,
+      "feedback": "strong",
+      "theta_minus_tau": [
+        3.555279966629315,
+        2.4710035173413543,
+        1.3603550938751667,
+        1.935537361556732,
+        2.0696109868753307,
+        1.5723091124858861
+      ]
+    }
+  }
+}
