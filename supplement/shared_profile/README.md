@@ -4,7 +4,7 @@ This experiment supplements version 2 of the paper and is not part of it. WHOA e
 
 ## Result
 
-Sharing one profile raises Err by 1.16% (paired 95% interval 0.59% to 1.61%). The loss is on answerable materials: over-abstention rises by 2.41%, while wrong delivery on unanswerable materials does not change significantly. Each task takes 1.17 more calls and 40% more tokens.
+Sharing one profile raises Err by 1.16% (paired 95% interval 0.59% to 1.61%). The loss is on answerable materials, where over-abstention rises by 2.41%. Each task takes 1.17 more calls and 40% more tokens.
 
 | Profile | Err (%) | Acc (%) | PAcc (%) | R_A (%) | R_U (%) | Calls per task | Tokens per task | USD per 1,000 tasks |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
