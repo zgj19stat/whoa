@@ -2,7 +2,7 @@
 
 **Can't Be Done or Can't Do? Attributing Abstention in Decentralized Heterogeneous Multi-Agent Systems**
 
-[Paper on arXiv (2612.10746)](https://arxiv.org/abs/2612.10746)
+[Paper on arXiv (2612.10746)](https://arxiv.org/abs/2612.10746) · [Interactive page](https://whoa-mas.github.io/)
 
 When an agent of a multi-agent system (MAS) reports “can't be done”, either the task cannot be done or that agent cannot do it. WHOA tells the two apart by who abstained. Stage 1 estimates a profile of each agent on a few labeled profiling tasks. In Stage 2, the Attributor reads each abstention against the profile of its agent and updates the probability that the task is unanswerable, and the Router asks the agent and the query with the largest expected gain as long as this gain exceeds the asking cost λ. The method is in [whoa](whoa/), and its version for ProloNg is in [prolong](prolong/).
 
