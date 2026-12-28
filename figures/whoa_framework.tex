@@ -1,0 +1,149 @@
+% Compile with pdflatex. Schematic only: bars, curves and positions are not data.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,bm}
+\usepackage{pifont}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{25364A}
+\definecolor{worker}{HTML}{306C9E}
+\definecolor{task}{HTML}{C28531}
+\definecolor{teal}{HTML}{277C7A}
+\definecolor{muted}{HTML}{667483}
+\definecolor{pale}{HTML}{F0F5F8}
+\definecolor{warm}{HTML}{FBF6ED}
+\definecolor{board}{HTML}{EAF4F2}
+\definecolor{rule}{HTML}{D0DBE3}
+\definecolor{no}{HTML}{B8433A}
+\definecolor{ok}{HTML}{2F7D5B}
+\begin{document}
+\frenchspacing
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\sffamily\fontsize{9}{11}\selectfont,text=ink,
+  line cap=round,line join=round,
+  flow/.style={-{Stealth[length=2.4mm,width=1.8mm]},draw=ink!75,line width=1.05pt},
+  thinflow/.style={-{Stealth[length=1.8mm,width=1.3mm]},draw=muted,line width=.7pt},
+  wn/.style={circle,draw=white,line width=.5pt,fill=worker,minimum size=4.3mm,inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{7}{8}\selectfont},
+  sw/.style={wn,minimum size=3.0mm,font=\sffamily\bfseries\fontsize{6}{7}\selectfont},
+  tn/.style={rectangle,draw=white,line width=.5pt,fill=task,minimum size=4.2mm,inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{7}{8}\selectfont},
+  rn/.style={rectangle,draw=task,line width=.8pt,fill=white,minimum size=4.0mm,inner sep=0pt,text=task,font=\sffamily\bfseries\fontsize{7}{8}\selectfont},
+  heading/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  sub/.style={font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont},
+  small/.style={font=\sffamily\fontsize{8}{9.5}\selectfont},
+  mk/.style={font=\fontsize{8}{8}\selectfont,inner sep=0pt},
+  paper/.style={draw=rule,fill=white,line width=.65pt,rounded corners=1.5pt},
+  chip/.style={draw=#1,text=#1,fill=white,line width=.7pt,rounded corners=2pt,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,minimum width=2.2cm,minimum height=5mm,inner sep=1pt},
+]
+\path[use as bounding box] (0,-.62) rectangle (16.2,8.95);
+% ================================================================ top panels (shifted up to leave a heading row in Stage 2)
+\begin{scope}[yshift=.40cm]
+\fill[rounded corners=6pt,pale] (.35,4.60) rectangle (10.45,8.52);
+\fill[rounded corners=6pt,board] (10.70,4.60) rectangle (15.82,8.52);
+\node[heading,anchor=west,text=teal] at (.65,8.20) {Stage 1: Profiling};
+\node[small,anchor=east,text=muted] at (10.15,8.20) {Once, before deployment};
+\node[heading,anchor=west,text=teal] at (11.0,8.20) {Shared Board};
+% ---------------------------------------------------------------- stage 1
+\node[heading] at (2.65,7.64) {Labeled Tasks};
+\foreach \k/\yy/\m/\mc in {0/6.78/\ding{51}/ok,1/6.24/\ding{55}/no,2/5.70/\ding{51}/ok}{
+  \draw[paper] (1.45,\yy-.21) rectangle (3.85,\yy+.21);
+  \node[tn,minimum size=3.2mm] at (1.70,\yy) {};
+  \draw[muted,line width=.65pt] (1.98,\yy+.06)--(3.15,\yy+.06);
+  \draw[muted,line width=.65pt] (1.98,\yy-.08)--(2.85,\yy-.08);
+  \node[font=\fontsize{9}{9}\selectfont,text=\mc] at (3.55,\yy) {\m};}
+\node[small,align=center] at (2.65,5.06) {Answerable or not, with\\[1pt]stances and correctness};
+\draw[flow] (4.30,6.24)--(6.50,6.24);
+\node[small,align=center,anchor=south] at (5.40,6.36) {Fit the\\[1pt]probabilistic model};
+\node[heading] at (8.47,7.64) {Agent Profiles};
+\draw[paper] (6.80,4.78) rectangle (10.15,7.22);
+\fill[worker] (7.10,6.96) rectangle ++(.26,.08); \node[small,anchor=west] at (7.42,7.00) {Ability};
+\fill[task] (8.55,6.96) rectangle ++(.26,.08); \node[small,anchor=west] at (8.87,7.00) {Caution};
+\draw[rule,line width=.4pt] (6.93,6.78)--(10.02,6.78);
+\foreach \r/\n/\a/\c in {0/A/1.70/.40,1/B/1.40/.60,2/C/1.10/.95,3/D/1.55/.75,4/E/.70/1.30,5/F/.45/1.55}{
+  \node[sw] at (7.14,6.53-.30*\r) {\n};
+  \fill[worker,rounded corners=.5pt] (7.40,6.56-.30*\r) rectangle ++(\a,.07);
+  \fill[task,rounded corners=.5pt] (7.40,6.47-.30*\r) rectangle ++(\c,.07);}
+% ---------------------------------------------------------------- shared board
+\draw[paper] (10.90,6.40) rectangle (15.62,7.85);
+\begin{scope}[xshift=-.14cm]
+\node[sub,anchor=west,text=task] at (11.15,7.60) {Task Pool};
+\node[tn,minimum size=3.6mm,font=\sffamily\bfseries\itshape\fontsize{7}{8}\selectfont] at (11.40,7.20) {j};
+\foreach \x/\n in {11.80/A,12.45/C,13.10/E}{\node[sw] at (\x,7.20) {\n}; \node[mk,text=no] at (\x+.30,7.20) {\ding{55}};}
+\node[tn,minimum size=3.6mm] at (11.40,6.72) {};
+\node[sw] at (11.80,6.72) {B}; \node[mk,text=ok] at (12.10,6.72) {\ding{51}};
+\node[tn,minimum size=3.6mm] at (13.55,6.72) {};
+\node[sw] at (13.95,6.72) {D}; \node[mk,text=no] at (14.25,6.72) {\ding{55}};
+\node[sw] at (14.65,6.72) {F}; \node[mk,text=ok] at (14.95,6.72) {\ding{51}};
+\end{scope}
+\draw[paper] (10.90,4.85) rectangle (15.62,6.18);
+\begin{scope}[xshift=-.14cm]
+\node[sub,anchor=west,text=task] at (11.15,5.93) {Review Pool};
+\node[rn,minimum size=3.2mm] at (11.40,5.52) {}; \node[small,anchor=west] at (11.62,5.52) {Claim review: disputed fact};
+\node[rn,minimum size=3.2mm] at (11.40,5.12) {}; \node[small,anchor=west] at (11.62,5.12) {Formal review: doubtful answer};
+\end{scope}
+\end{scope}
+% ================================================================ stage 2 panel
+\fill[rounded corners=6pt,warm] (.35,.48) rectangle (15.82,4.64);
+\node[heading,anchor=west] at (.65,4.33) {Stage 2: Attributing Abstentions with Profiles};
+% profiles go to the Attributor and the Router
+\draw[draw=teal,line width=.9pt] (9.95,5.18)--(9.95,3.98);
+\draw[-{Stealth[length=2.2mm,width=1.7mm]},draw=teal,line width=.9pt,rounded corners=4pt] (9.95,3.98)--(4.95,3.98)--(4.95,3.52);
+\draw[-{Stealth[length=2.2mm,width=1.7mm]},draw=teal,line width=.9pt,rounded corners=4pt] (9.95,3.98)--(12.45,3.98)--(12.45,3.52);
+\node[small,fill=white,inner sep=2pt,text=teal] at (9.95,4.82) {Profiles of Agents A--F};
+% the Router reads the pools
+\draw[-{Stealth[length=2.2mm,width=1.7mm]},draw=teal,line width=.9pt] (13.10,5.00)--(13.10,3.52);
+\node[small,fill=white,inner sep=2pt,text=teal] at (13.10,4.82) {Read pools};
+% ---------------------------------------------------------------- stage 2 (right to left)
+% Router
+\node[heading] at (13.10,3.27) {Router};
+\node[small,anchor=west] at (11.75,2.85) {Gain $B_j(h)$};
+\foreach \xx/\hh/\st in {12.10/.30/tn,12.55/.80/tn,13.00/.18/tn,13.45/.48/rn,13.90/.12/rn}{
+  \fill[worker!25] (\xx-.13,1.85) rectangle ++(.26,\hh);
+  \node[\st,minimum size=3.4mm] at (\xx,1.60) {};}
+\fill[worker] (12.42,1.85) rectangle ++(.26,.80);
+\node[tn,minimum size=3.4mm,font=\sffamily\bfseries\itshape\fontsize{7}{8}\selectfont] at (12.55,1.60) {j};
+\draw[no,line width=.8pt,dash pattern=on 2pt off 1.5pt] (11.85,2.30)--(14.20,2.30);
+\node[small,text=no,anchor=west] at (14.25,2.30) {$\lambda$};
+\node[small,align=center] at (13.05,.98) {Take the task where agent $i$\\[1pt]has the top gain above $\lambda$};
+\draw[flow] (11.62,2.10)--(11.15,2.10);
+% LLM
+\node[heading] at (8.85,3.27) {LLM};
+\node[wn,minimum size=5.6mm] at (7.30,2.10) {$i$};
+\node[tn,minimum size=4.0mm,font=\sffamily\bfseries\itshape\fontsize{7}{8}\selectfont] at (7.82,2.52) {j};
+\draw[thinflow] (7.70,2.10)--(8.15,2.10);
+\draw[paper] (8.22,2.28) rectangle (11.0,2.78);
+\node[small,anchor=west] at (8.33,2.53) {\textcolor{ok}{\ding{51}} Answer + cites};
+\draw[paper] (8.22,1.42) rectangle (11.0,1.92);
+\node[small,anchor=west] at (8.33,1.67) {\textcolor{no}{\ding{55}} Abstain + cause};
+\node[small,align=center] at (8.85,.98) {Agent $i$ works on task $j$\\[1pt]and posts a stance};
+\draw[flow] (6.90,2.10)--(6.35,2.10);
+% Attributor
+\node[heading] at (4.95,3.27) {Attributor};
+\foreach \yy/\n/\w in {2.70/A/1.05,2.30/C/.60,1.90/E/.30}{
+  \node[wn,minimum size=3.4mm] at (4.20,\yy) {\n};
+  \node[mk,text=no] at (4.58,\yy) {\ding{55}};
+  \fill[worker,rounded corners=.6pt] (4.80,\yy-.05) rectangle ++(\w,.10);}
+\draw[rule,fill=white,line width=.5pt] (3.90,1.38) rectangle (6.00,1.56);
+\fill[teal] (3.90,1.38) rectangle (5.55,1.56);
+\draw[ink,line width=.9pt] (5.75,1.30)--(5.75,1.64);
+\node[small,anchor=west] at (6.05,1.47) {$\bar\pi$};
+\node[small,anchor=east] at (3.83,1.47) {$\pi_j$};
+\node[small,align=center] at (4.95,.98) {Compute the posterior $\pi_j$\\[1pt]and compare with $\bar\pi$};
+% decisions
+\node[chip=ok] (o1) at (1.55,2.78) {MAS Answer};
+\node[chip=no] (o2) at (1.55,2.10) {MAS Abstain};
+\node[chip=muted] (o3) at (1.55,1.42) {Keep Asking};
+\draw[thinflow] (3.40,2.10)--(o1.east);
+\draw[thinflow] (3.40,2.10)--(o2.east);
+\draw[thinflow] (3.40,2.10)--(o3.east);
+% an open task goes back to the board
+\draw[-{Stealth[length=2.2mm,width=1.7mm]},draw=teal,line width=.9pt,rounded corners=4pt] (1.55,1.12)--(1.55,.20)--(15.66,.20)--(15.66,5.00);
+\node[small,fill=white,inner sep=2.5pt,text=teal] at (8.60,.20) {Back to Task Pool or Review Pool};
+% ================================================================ legend
+\node[wn,minimum size=2.9mm] at (7.85,-.42) {};
+\node[small,anchor=west] at (8.05,-.42) {Agent};
+\node[tn,minimum size=2.9mm] at (9.40,-.42) {};
+\node[small,anchor=west] at (9.60,-.42) {Task in Task Pool};
+\node[rn,minimum size=2.7mm] at (12.75,-.42) {};
+\node[small,anchor=west] at (12.95,-.42) {Task in Review Pool};
+\end{tikzpicture}
+\end{document}

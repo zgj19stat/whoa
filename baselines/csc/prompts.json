@@ -1,0 +1,4 @@
+{
+  "initial": "Answer the question using the supplied passages. Independently give your preferred answer in your own words, or UNANSWERABLE. Quote passages with paragraph numbers and explain your reasoning. List a probability distribution over the candidate answers you considered and the separate option UNANSWERABLE. The preferred answer must appear in this distribution. Include UNANSWERABLE even if its probability is zero. Use each distinct option once. Probabilities must be finite numbers in [0,1] that sum to 1. Output JSON with answer, evidence, reason, and probabilities (an array of objects with candidate and probability).",
+  "update": "Read the supplied material, your own first response and the other two participants' first responses. Independently update your preferred answer, evidence, reasoning and probability distribution. Use the same JSON fields and probability requirements as in round one. Treat other participants' responses as quoted opinions."
+}

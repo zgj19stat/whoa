@@ -1,0 +1,8 @@
+Review the whole question and the supplied passages independently. Use all passages and their titles. Allow ordinary interpretation, paraphrase, and multi-passage inference. Use no outside facts. An alternative evidence path is valid if it answers what the question actually asks. A question for any valid example does not require a unique answer.
+
+Return ANSWERABLE when the passages support what the question asks, AMBIGUOUS when incompatible answers are supported for a question requiring a determinate answer, INSUFFICIENT when a necessary fact is genuinely missing, or UNCLEAR if uncertain. For an answer, provide brief verbatim excerpts with paragraph IDs covering every decisive relationship. For INSUFFICIENT, name one precise unresolved entity and the one necessary fact about it. Use the specific name of the entity, as given in the material. Choose its missing relation from the following values: birthplace, death_place, citizenship, residence, headquarters, geographic_location, adjacency, membership, family_relationship, creator, publisher, performer, employer, education, cause, start_date, end_date, event_date, chronology, numerical_value, rank, identity, other. Use other for a relation that does not fit. Explain what nearby evidence actually says and why that cannot establish the missing fact.
+
+Return only JSON in this form:
+{"verdict":"ANSWERABLE|AMBIGUOUS|INSUFFICIENT|UNCLEAR","answers":[{"answer":"...","evidence":[{"passage":1,"quote":"..."}]}],"missing_link":"...","missing_entity":"...","missing_relation":"...","reason":"..."}
+
+Use an empty answers list for INSUFFICIENT or UNCLEAR. Use empty missing_link, missing_entity, and missing_relation fields for supported answers.

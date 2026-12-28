@@ -1,0 +1,28 @@
+SYSTEM
+You are auditing a reading-comprehension dataset. Judge only what the question and passages say.
+Do not use outside knowledge. The supplied reference answers and missing-step descriptions are
+for checking and are not evidence.
+
+USER
+Question: {question}
+Gold final answer: {answer}   (aliases: {aliases})
+
+Removed step(s):
+{steps}
+
+Remaining passages:
+{passages}
+
+Tasks:
+1. For each removed step, do the remaining passages still state, or directly entail without outside
+   knowledge, that the answer to the sub-question is the gold sub-answer?
+   SUPPORTED / NOT_SUPPORTED / UNCLEAR. If SUPPORTED, give the passage index and a verbatim quote.
+2. Using only the question and remaining passages, decide whether there is an answer. GOLD_ANSWER
+   if the evidence uniquely supports the gold answer, OTHER_ANSWER if it uniquely supports a
+   different answer, NOT_ANSWERABLE if evidence is insufficient to give a unique answer, or
+   UNCLEAR if you cannot decide. For GOLD_ANSWER or OTHER_ANSWER, give the answer and quote the
+   evidence for it. Use the index "question" for a quote from the question itself.
+
+Return only JSON:
+{"removed_steps":[{"step":2,"verdict":"...","passage":7,"quote":"...","reason":"..."}],
+ "whole_question":{"verdict":"...","answer":"...","evidence":[{"passage":7,"quote":"..."}],"reason":"..."}}

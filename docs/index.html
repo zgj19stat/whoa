@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOA · Pushing the Pareto frontier</title>
+<style>
+  :root { color-scheme: light; --ink: #202d38; --muted: #596977; --line: #d7dfe3; --berry: #922d59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 30px 32px 21px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  h1 { font-size: clamp(25px, 4.1vw, 39px); line-height: 1.14; letter-spacing: -.045em; margin: 0; }
+  header span { color: var(--muted); font-size: 14px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 181px; gap: 20px; align-items: center; margin-top: 8px; }
+  #plot { display: block; width: 100%; overflow: visible; }
+  svg text { font-family: inherit; }
+  .control { text-align: center; border-left: 1px solid var(--line); padding-left: 18px; }
+  h2 { margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -.025em; }
+  #dial { color: var(--ink); display: block; width: 142px; max-width: 100%; height: auto; margin: 2px auto 0; overflow: visible;
+          touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: 3px; border-radius: 18px; }
+  #dial:focus-visible { outline: 2px solid var(--berry); }
+  #dial:active { cursor: grabbing; }
+  #reading { font-size: 14px; line-height: 1.5; margin: 5px 0 8px; }
+  #usd { color: var(--berry); font-size: 23px; }
+  .tip { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+  @media(max-width: 620px) {
+    main { padding: 20px 16px; }
+    .layout { grid-template-columns: 1fr; gap: 3px; }
+    .control { display: grid; grid-template-columns: auto 112px; column-gap: 25px; justify-content: center;
+               align-items: center; border: 0; border-top: 1px solid var(--line); padding: 9px 0 0; text-align: left; }
+    #dial { align-self: center; }
+    .control h2 { align-self: end; }
+    .control .tip { align-self: start; }
+    #dial { grid-column: 2; grid-row: 1 / 4; width: 112px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Pushing the Pareto frontier</h1><span>MuSiQue-Audited · Figure 1(b)</span></header>
+  <div class="layout">
+    <svg id="plot" viewBox="0 0 650 355" role="img" aria-labelledby="plot-title plot-desc">
+      <title id="plot-title">How running cost changes the abstention trade-off</title>
+      <desc id="plot-desc">Gray points show the 116 baseline settings and their fitted frontier. The highlighted WHOA diamond shows the two error rates at the selected team size.</desc>
+      <defs>
+        <marker id="axis-arrow" viewBox="0 0 7 7" markerWidth="6" markerHeight="6" refX="5.8" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#82939e"/></marker>
+        <marker id="trace-arrow" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#922d59"/></marker>
+      </defs>
+      <defs><clipPath id="bounds"><rect x="52" y="41" width="568" height="248"/></clipPath></defs>
+      <text x="52" y="25" fill="#334654" font-size="15">Under-abstention (%)</text>
+      <text x="619" y="335" text-anchor="end" fill="#334654" font-size="15">Over-abstention (%)</text>
+      <g clip-path="url(#bounds)">
+      <path d="M100.39 -45.62 L102.91 -30.22 L105.43 -16.14 L107.96 -3.22 L110.48 8.69 L113.01 19.69 L115.53 29.89 L118.06 39.37 L120.58 48.21 L123.11 56.46 L125.63 64.19 L128.15 71.44 L130.68 78.26 L133.20 84.68 L135.73 90.73 L138.25 96.46 L140.78 101.87 L143.30 107.01 L145.83 111.88 L148.35 116.51 L150.87 120.92 L153.40 125.12 L155.92 129.13 L158.45 132.96 L160.97 136.62 L163.50 140.12 L166.02 143.47 L168.55 146.68 L171.07 149.76 L173.59 152.73 L176.12 155.57 L178.64 158.31 L181.17 160.94 L183.69 163.48 L186.22 165.93 L188.74 168.29 L191.27 170.56 L193.79 172.76 L196.31 174.89 L198.84 176.94 L201.36 178.93 L203.89 180.85 L206.41 182.72 L208.94 184.52 L211.46 186.27 L213.99 187.97 L216.51 189.62 L219.03 191.21 L221.56 192.77 L224.08 194.28 L226.61 195.74 L229.13 197.17 L231.66 198.55 L234.18 199.90 L236.71 201.22 L239.23 202.50 L241.75 203.74 L244.28 204.96 L246.80 206.14 L249.33 207.30 L251.85 208.42 L254.38 209.52 L256.90 210.59 L259.43 211.64 L261.95 212.66 L264.47 213.66 L267.00 214.64 L269.52 215.59 L272.05 216.52 L274.57 217.44 L277.10 218.33 L279.62 219.20 L282.15 220.05 L284.67 220.89 L287.19 221.71 L289.72 222.51 L292.24 223.29 L294.77 224.06 L297.29 224.82 L299.82 225.55 L302.34 226.28 L304.87 226.99 L307.39 227.68 L309.91 228.37 L312.44 229.04 L314.96 229.69 L317.49 230.34 L320.01 230.97 L322.54 231.59 L325.06 232.20 L327.59 232.80 L330.11 233.39 L332.63 233.97 L335.16 234.54 L337.68 235.09 L340.21 235.64 L342.73 236.18 L345.26 236.71 L347.78 237.23 L350.31 237.75 L352.83 238.25 L355.35 238.75 L357.88 239.23 L360.40 239.71 L362.93 240.19 L365.45 240.65 L367.98 241.11 L370.50 241.56 L373.03 242.00 L375.55 242.44 L378.07 242.87 L380.60 243.29 L383.12 243.71 L385.65 244.12 L388.17 244.53 L390.70 244.92 L393.22 245.32 L395.75 245.71 L398.27 246.09 L400.79 246.46 L403.32 246.83 L405.84 247.20 L408.37 247.56 L410.89 247.92 L413.42 248.27 L415.94 248.61 L418.47 248.96 L420.99 249.29 L423.51 249.62 L426.04 249.95 L428.56 250.28 L431.09 250.60 L433.61 250.91 L436.14 251.22 L438.66 251.53 L441.19 251.83 L443.71 252.13 L446.23 252.43 L448.76 252.72 L451.28 253.01 L453.81 253.29 L456.33 253.57 L458.86 253.85 L461.38 254.12 L463.91 254.40 L466.43 254.66 L468.95 254.93 L471.48 255.19 L474.00 255.45 L476.53 255.70 L479.05 255.95 L481.58 256.20 L484.10 256.45 L486.63 256.69 L489.15 256.93 L491.67 257.17 L494.20 257.41 L496.72 257.64 L499.25 257.87 L501.77 258.10 L504.30 258.32 L506.82 258.55 L509.35 258.77 L511.87 258.98 L514.39 259.20 L516.92 259.41 L519.44 259.62 L521.97 259.83 L524.49 260.04 L527.02 260.24 L529.54 260.45 L532.07 260.65 L534.59 260.84 L537.11 261.04 L539.64 261.23 L542.16 261.43 L544.69 261.62 L547.21 261.80 L549.74 261.99 L552.26 262.17 L554.79 262.36 L557.31 262.54 L559.83 262.72 L562.36 262.89 L564.88 263.07 L567.41 263.24 L569.93 263.42 L572.46 263.59 L574.98 263.75 L577.51 263.92 L580.03 264.09 L582.55 264.25 L585.08 264.41 L587.60 264.58 L590.13 264.73 L592.65 264.89 L595.18 265.05 L597.70 265.20 L600.23 265.36 L602.75 265.51 L605.27 265.66 L607.80 265.81 L610.32 265.96 L612.85 266.11 L615.37 266.25 L617.90 266.40 L620.42 266.54 L622.95 266.68 L625.47 266.82 L627.99 266.96 L630.52 267.10 L633.04 267.24 L635.57 267.37 L638.09 267.51 L640.62 267.64 L643.14 267.77 V41 H52Z" fill="#f0f3f4"/>
+      <path id="frontier" d="M100.39 -45.62 L102.91 -30.22 L105.43 -16.14 L107.96 -3.22 L110.48 8.69 L113.01 19.69 L115.53 29.89 L118.06 39.37 L120.58 48.21 L123.11 56.46 L125.63 64.19 L128.15 71.44 L130.68 78.26 L133.20 84.68 L135.73 90.73 L138.25 96.46 L140.78 101.87 L143.30 107.01 L145.83 111.88 L148.35 116.51 L150.87 120.92 L153.40 125.12 L155.92 129.13 L158.45 132.96 L160.97 136.62 L163.50 140.12 L166.02 143.47 L168.55 146.68 L171.07 149.76 L173.59 152.73 L176.12 155.57 L178.64 158.31 L181.17 160.94 L183.69 163.48 L186.22 165.93 L188.74 168.29 L191.27 170.56 L193.79 172.76 L196.31 174.89 L198.84 176.94 L201.36 178.93 L203.89 180.85 L206.41 182.72 L208.94 184.52 L211.46 186.27 L213.99 187.97 L216.51 189.62 L219.03 191.21 L221.56 192.77 L224.08 194.28 L226.61 195.74 L229.13 197.17 L231.66 198.55 L234.18 199.90 L236.71 201.22 L239.23 202.50 L241.75 203.74 L244.28 204.96 L246.80 206.14 L249.33 207.30 L251.85 208.42 L254.38 209.52 L256.90 210.59 L259.43 211.64 L261.95 212.66 L264.47 213.66 L267.00 214.64 L269.52 215.59 L272.05 216.52 L274.57 217.44 L277.10 218.33 L279.62 219.20 L282.15 220.05 L284.67 220.89 L287.19 221.71 L289.72 222.51 L292.24 223.29 L294.77 224.06 L297.29 224.82 L299.82 225.55 L302.34 226.28 L304.87 226.99 L307.39 227.68 L309.91 228.37 L312.44 229.04 L314.96 229.69 L317.49 230.34 L320.01 230.97 L322.54 231.59 L325.06 232.20 L327.59 232.80 L330.11 233.39 L332.63 233.97 L335.16 234.54 L337.68 235.09 L340.21 235.64 L342.73 236.18 L345.26 236.71 L347.78 237.23 L350.31 237.75 L352.83 238.25 L355.35 238.75 L357.88 239.23 L360.40 239.71 L362.93 240.19 L365.45 240.65 L367.98 241.11 L370.50 241.56 L373.03 242.00 L375.55 242.44 L378.07 242.87 L380.60 243.29 L383.12 243.71 L385.65 244.12 L388.17 244.53 L390.70 244.92 L393.22 245.32 L395.75 245.71 L398.27 246.09 L400.79 246.46 L403.32 246.83 L405.84 247.20 L408.37 247.56 L410.89 247.92 L413.42 248.27 L415.94 248.61 L418.47 248.96 L420.99 249.29 L423.51 249.62 L426.04 249.95 L428.56 250.28 L431.09 250.60 L433.61 250.91 L436.14 251.22 L438.66 251.53 L441.19 251.83 L443.71 252.13 L446.23 252.43 L448.76 252.72 L451.28 253.01 L453.81 253.29 L456.33 253.57 L458.86 253.85 L461.38 254.12 L463.91 254.40 L466.43 254.66 L468.95 254.93 L471.48 255.19 L474.00 255.45 L476.53 255.70 L479.05 255.95 L481.58 256.20 L484.10 256.45 L486.63 256.69 L489.15 256.93 L491.67 257.17 L494.20 257.41 L496.72 257.64 L499.25 257.87 L501.77 258.10 L504.30 258.32 L506.82 258.55 L509.35 258.77 L511.87 258.98 L514.39 259.20 L516.92 259.41 L519.44 259.62 L521.97 259.83 L524.49 260.04 L527.02 260.24 L529.54 260.45 L532.07 260.65 L534.59 260.84 L537.11 261.04 L539.64 261.23 L542.16 261.43 L544.69 261.62 L547.21 261.80 L549.74 261.99 L552.26 262.17 L554.79 262.36 L557.31 262.54 L559.83 262.72 L562.36 262.89 L564.88 263.07 L567.41 263.24 L569.93 263.42 L572.46 263.59 L574.98 263.75 L577.51 263.92 L580.03 264.09 L582.55 264.25 L585.08 264.41 L587.60 264.58 L590.13 264.73 L592.65 264.89 L595.18 265.05 L597.70 265.20 L600.23 265.36 L602.75 265.51 L605.27 265.66 L607.80 265.81 L610.32 265.96 L612.85 266.11 L615.37 266.25 L617.90 266.40 L620.42 266.54 L622.95 266.68 L625.47 266.82 L627.99 266.96 L630.52 267.10 L633.04 267.24 L635.57 267.37 L638.09 267.51 L640.62 267.64 L643.14 267.77" fill="none" stroke="#71838e" stroke-width="2.7"/>
+      <g fill="#aeb8c2" stroke="#fff" stroke-width="0.65">
+      <circle cx="303.5" cy="205.3" r="3.5"/>
+      <circle cx="217.9" cy="157.2" r="3.5"/>
+      <circle cx="177.5" cy="125.7" r="3.5"/>
+      <circle cx="154.2" cy="101.0" r="3.5"/>
+      <circle cx="137.7" cy="79.3" r="3.5"/>
+      <circle cx="124.4" cy="57.8" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="321.3" cy="202.4" r="3.5"/>
+      <circle cx="318.5" cy="218.0" r="3.5"/>
+      <circle cx="316.4" cy="217.3" r="3.5"/>
+      <circle cx="313.4" cy="220.4" r="3.5"/>
+      <circle cx="312.0" cy="222.1" r="3.5"/>
+      <circle cx="303.5" cy="205.3" r="3.5"/>
+      <circle cx="350.2" cy="199.3" r="3.5"/>
+      <circle cx="426.9" cy="218.6" r="3.5"/>
+      <circle cx="496.9" cy="232.2" r="3.5"/>
+      <circle cx="544.0" cy="241.7" r="3.5"/>
+      <circle cx="584.4" cy="246.3" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="368.3" cy="235.3" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="169.8" cy="144.2" r="3.5"/>
+      <circle cx="149.8" cy="109.4" r="3.5"/>
+      <circle cx="148.1" cy="103.0" r="3.5"/>
+      <circle cx="145.8" cy="100.1" r="3.5"/>
+      <circle cx="140.4" cy="91.7" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="175.3" cy="153.3" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="327.7" cy="201.8" r="3.5"/>
+      <circle cx="240.1" cy="170.3" r="3.5"/>
+      <circle cx="390.3" cy="235.0" r="3.5"/>
+      <circle cx="326.6" cy="212.5" r="3.5"/>
+      <circle cx="239.2" cy="169.1" r="3.5"/>
+      <circle cx="237.0" cy="164.9" r="3.5"/>
+      <circle cx="313.6" cy="216.6" r="3.5"/>
+      <circle cx="317.9" cy="218.1" r="3.5"/>
+      <circle cx="317.6" cy="218.1" r="3.5"/>
+      <circle cx="307.1" cy="215.3" r="3.5"/>
+      <circle cx="298.6" cy="212.9" r="3.5"/>
+      <circle cx="270.4" cy="202.1" r="3.5"/>
+      <circle cx="306.1" cy="221.9" r="3.5"/>
+      <circle cx="276.1" cy="207.5" r="3.5"/>
+      <circle cx="269.8" cy="200.9" r="3.5"/>
+      <circle cx="269.7" cy="200.8" r="3.5"/>
+      <circle cx="298.4" cy="215.6" r="3.5"/>
+      <circle cx="312.2" cy="220.0" r="3.5"/>
+      <circle cx="308.2" cy="218.8" r="3.5"/>
+      <circle cx="294.5" cy="214.1" r="3.5"/>
+      <circle cx="263.8" cy="204.0" r="3.5"/>
+      <circle cx="279.1" cy="210.8" r="3.5"/>
+      <circle cx="286.4" cy="215.2" r="3.5"/>
+      <circle cx="279.6" cy="210.8" r="3.5"/>
+      <circle cx="279.1" cy="210.8" r="3.5"/>
+      <circle cx="278.1" cy="210.2" r="3.5"/>
+      <circle cx="456.1" cy="245.3" r="3.5"/>
+      <circle cx="456.1" cy="245.3" r="3.5"/>
+      <circle cx="456.1" cy="245.3" r="3.5"/>
+      <circle cx="456.2" cy="245.3" r="3.5"/>
+      <circle cx="466.9" cy="247.9" r="3.5"/>
+      <circle cx="408.8" cy="237.9" r="3.5"/>
+      <circle cx="408.8" cy="237.9" r="3.5"/>
+      <circle cx="408.8" cy="237.9" r="3.5"/>
+      <circle cx="408.8" cy="237.9" r="3.5"/>
+      <circle cx="437.4" cy="243.8" r="3.5"/>
+      <circle cx="480.6" cy="252.5" r="3.5"/>
+      <circle cx="480.6" cy="252.5" r="3.5"/>
+      <circle cx="480.6" cy="252.5" r="3.5"/>
+      <circle cx="480.7" cy="252.5" r="3.5"/>
+      <circle cx="492.0" cy="254.5" r="3.5"/>
+      <circle cx="423.0" cy="248.5" r="3.5"/>
+      <circle cx="423.0" cy="248.5" r="3.5"/>
+      <circle cx="423.2" cy="248.7" r="3.5"/>
+      <circle cx="424.4" cy="249.0" r="3.5"/>
+      <circle cx="441.3" cy="251.8" r="3.5"/>
+      <circle cx="412.2" cy="244.7" r="3.5"/>
+      <circle cx="412.2" cy="244.7" r="3.5"/>
+      <circle cx="412.4" cy="244.8" r="3.5"/>
+      <circle cx="413.7" cy="245.1" r="3.5"/>
+      <circle cx="431.2" cy="248.1" r="3.5"/>
+      <circle cx="487.2" cy="251.3" r="3.5"/>
+      <circle cx="487.2" cy="251.3" r="3.5"/>
+      <circle cx="487.2" cy="251.3" r="3.5"/>
+      <circle cx="487.2" cy="251.3" r="3.5"/>
+      <circle cx="509.1" cy="255.4" r="3.5"/>
+      <circle cx="408.1" cy="240.6" r="3.5"/>
+      <circle cx="408.1" cy="240.6" r="3.5"/>
+      <circle cx="409.8" cy="240.7" r="3.5"/>
+      <circle cx="419.2" cy="241.9" r="3.5"/>
+      <circle cx="482.8" cy="254.2" r="3.5"/>
+      <circle cx="382.3" cy="235.0" r="3.5"/>
+      <circle cx="382.3" cy="235.0" r="3.5"/>
+      <circle cx="384.0" cy="235.1" r="3.5"/>
+      <circle cx="397.0" cy="237.5" r="3.5"/>
+      <circle cx="473.9" cy="251.9" r="3.5"/>
+      <circle cx="498.4" cy="226.5" r="3.5"/>
+      <circle cx="301.6" cy="160.5" r="3.5"/>
+      <circle cx="192.0" cy="103.7" r="3.5"/>
+      <circle cx="208.1" cy="110.3" r="3.5"/>
+      <circle cx="260.5" cy="139.2" r="3.5"/>
+      <circle cx="305.7" cy="159.8" r="3.5"/>
+      <circle cx="377.9" cy="186.2" r="3.5"/>
+      <circle cx="150.5" cy="48.9" r="3.5"/>
+      </g></g>
+      <path d="M52 41V289H620" fill="none" stroke="#82939e" stroke-width="1.2"/>
+      <text x="52.0" y="308" text-anchor="middle" fill="#687987" font-size="12">0</text>
+      <text x="157.2" y="308" text-anchor="middle" fill="#687987" font-size="12">10</text>
+      <text x="262.4" y="308" text-anchor="middle" fill="#687987" font-size="12">20</text>
+      <text x="367.6" y="308" text-anchor="middle" fill="#687987" font-size="12">30</text>
+      <text x="472.7" y="308" text-anchor="middle" fill="#687987" font-size="12">40</text>
+      <text x="577.9" y="308" text-anchor="middle" fill="#687987" font-size="12">50</text>
+      <text x="42" y="293.0" text-anchor="end" fill="#687987" font-size="12">0</text>
+      <text x="42" y="220.1" text-anchor="end" fill="#687987" font-size="12">10</text>
+      <text x="42" y="147.1" text-anchor="end" fill="#687987" font-size="12">20</text>
+      <text x="42" y="74.2" text-anchor="end" fill="#687987" font-size="12">30</text>
+      <g fill="#536673" aria-hidden="true">
+        <title>Directions along the fitted baseline frontier</title>
+        <path id="left-guide" d="M-5 -4 L4 0 -5 4Z"/>
+        <path id="right-guide" d="M-5 -4 L4 0 -5 4Z"/>
+      </g>
+      <text x="332" y="70" fill="#536673" font-size="18" font-weight="600">Baseline Pareto frontier</text>
+      <text x="332" y="91" fill="#536673" font-size="14">116 baseline settings</text>
+      <path d="M287.33 225.88 L238.53 232.30 L190.28 232.69" fill="none" stroke="#922d59" stroke-width="2.7"/>
+      <path transform="translate(287.33 225.88)" d="M0 -5 5 0 0 5 -5 0Z" fill="#fff" stroke="#922d59" stroke-width="1.8"/>
+      <text x="287.33" y="247.88" text-anchor="middle" font-size="13" fill="#922d59">4</text>
+      <path transform="translate(238.53 232.3)" d="M0 -5 5 0 0 5 -5 0Z" fill="#fff" stroke="#922d59" stroke-width="1.8"/>
+      <text x="238.53" y="254.3" text-anchor="middle" font-size="13" fill="#922d59">6</text>
+      <path transform="translate(190.28 232.69)" d="M0 -5 5 0 0 5 -5 0Z" fill="#fff" stroke="#922d59" stroke-width="1.8"/>
+      <text x="190.28" y="254.69" text-anchor="middle" font-size="13" fill="#922d59">8</text>
+      <text x="174" y="211" fill="#922d59" font-size="17" font-weight="700">WHOA</text>
+      <path id="whoa" d="M0 -8 8 0 0 8 -8 0Z" fill="#922d59" stroke="white" stroke-width="1.7"/>
+    </svg>
+    <section class="control" aria-labelledby="control-title">
+      <h2 id="control-title">Running cost</h2>
+      <svg id="dial" viewBox="0 0 160 146" role="slider" tabindex="0" aria-label="Running cost"
+           aria-valuemin="4" aria-valuemax="8" aria-valuenow="6" aria-describedby="help">
+        <path id="dial-track" fill="none" stroke="#dce3e7" stroke-width="4" stroke-linecap="round"/>
+        <path id="dial-progress" fill="none" stroke="#922d59" stroke-width="4" stroke-linecap="round"/>
+        <g id="ticks" stroke="#99a7ae" stroke-width="1.2"/>
+        <circle cx="80" cy="72" r="43" fill="#f2f4f5" stroke="#aebac1" stroke-width="1.4"/>
+        <circle cx="80" cy="72" r="36" fill="#fff" stroke="#e0e6e9"/>
+        <line id="needle" x1="80" y1="42" x2="80" y2="57" stroke="#922d59" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="80" cy="72" r="3.2" fill="#99a7b0"/>
+        <g font-size="13" fill="#536673" text-anchor="middle">
+          <text x="29" y="134">4 agents</text><text x="131" y="134">8 agents</text>
+        </g>
+      </svg>
+      <p id="reading" aria-live="polite"><strong id="usd"></strong><br>per 1,000 tasks<br><span id="metric"></span></p>
+      <p id="help" class="tip">Drag the dial or use ← →</p>
+    </section>
+  </div>
+</main>
+<script>
+  const find = (id) => document.getElementById(id);
+  const dial = find("dial");
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const coords = (x,y) => x.toFixed(2) + " " + y.toFixed(2);
+  function dialPoint(angle, radius) {
+    const r = angle*Math.PI/180;
+    return coords(80+radius*Math.sin(r),72-radius*Math.cos(r));
+  }
+  function arc(angle) {
+    return "M"+dialPoint(-130,56)+" A56 56 0 "+(angle+130>180 ? "1" : "0")+" 1 "+dialPoint(angle,56);
+  }
+  find("dial-track").setAttribute("d",arc(130));
+  for(let i=0; i<=10; i++) {
+    const angle = -130+i*26;
+    const tick = document.createElementNS("http://www.w3.org/2000/svg","path");
+    tick.setAttribute("d","M"+dialPoint(angle,47)+" L"+dialPoint(angle,51));
+    find("ticks").appendChild(tick);
+  }
+  // Figure 1(b) coordinates, running cost and Err for the three teams in Table 2.
+  const teams = [
+  {
+    "agents": 4,
+    "x": 287.33,
+    "y": 225.88,
+    "usd": "15.80",
+    "err": "15.51"
+  },
+  {
+    "agents": 6,
+    "x": 238.53,
+    "y": 232.3,
+    "usd": "35.76",
+    "err": "12.75"
+  },
+  {
+    "agents": 8,
+    "x": 190.28,
+    "y": 232.69,
+    "usd": "73.45",
+    "err": "10.43"
+  }
+];
+  const frontier = find("frontier");
+  function pointAlongFrontier(id, x, direction) {
+    let start = 0, end = frontier.getTotalLength();
+    for (let i = 0; i < 16; i++) {
+      const middle = (start + end) / 2;
+      if (frontier.getPointAtLength(middle).x < x) start = middle;
+      else end = middle;
+    }
+    const point = frontier.getPointAtLength(end);
+    const next = frontier.getPointAtLength(end + direction);
+    const angle = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI;
+    find(id).setAttribute("transform", "translate("+coords(point.x,point.y)+") rotate("+angle+")");
+  }
+  let cost;
+  function setCost(value) {
+    const index = Math.round(2 * clamp(value));
+    const team = teams[index];
+    cost = index / 2;
+    const angle = -130 + 260 * cost;
+    dial.setAttribute("aria-valuenow", team.agents);
+    dial.setAttribute("aria-valuetext", team.agents + " agents, $" + team.usd + " per 1,000 tasks");
+    find("dial-progress").setAttribute("d",arc(angle));
+    find("needle").setAttribute("transform","rotate("+angle+" 80 72)");
+    find("whoa").setAttribute("transform","translate("+coords(team.x,team.y)+")");
+    pointAlongFrontier("left-guide", 245 - 65 * cost, -1);
+    pointAlongFrontier("right-guide", 335 + 195 * cost, 1);
+    find("usd").textContent = "$" + team.usd;
+    find("metric").textContent = team.agents + " agents · Err " + team.err + "%";
+  }
+  setCost(.5);
+
+  function localPoint(event) {
+    return new DOMPoint(event.clientX,event.clientY).matrixTransform(dial.getScreenCTM().inverse());
+  }
+  function ringValue(p) {
+    const angle = Math.atan2(p.x-80,72-p.y)*180/Math.PI;
+    return clamp((angle+130)/260);
+  }
+  let drag;
+  dial.addEventListener("pointerdown", event => {
+    if (drag || event.button !== 0) return;
+    const p = localPoint(event);
+    drag = {id:event.pointerId, p, start:cost, ring:Math.hypot(p.x-80,p.y-72)>46};
+    dial.focus({preventScroll:true});
+    dial.setPointerCapture(event.pointerId);
+    if (drag.ring) setCost(ringValue(p));
+  });
+  dial.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const p = localPoint(event);
+    setCost(drag.ring ? ringValue(p) : drag.start+(p.x-drag.p.x+drag.p.y-p.y)/105);
+  });
+  dial.addEventListener("lostpointercapture", () => { drag = null; });
+  dial.addEventListener("keydown", event => {
+    const values = {ArrowLeft:cost-.5,ArrowDown:cost-.5,ArrowRight:cost+.5,ArrowUp:cost+.5,Home:0,End:1};
+    if (Object.hasOwn(values,event.key)) { event.preventDefault(); setCost(values[event.key]); }
+  });
+</script>
+</body>
+</html>

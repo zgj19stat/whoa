@@ -1,0 +1,28 @@
+SYSTEM
+You are auditing a reading-comprehension dataset. You are given the gold reasoning chain for a question.
+Your job is to check whether the provided passages actually state each step. Judge only what the
+passages say. Do not use outside knowledge.
+
+USER
+Question: {question}
+Gold final answer: {answer}   (aliases: {aliases})
+
+Gold reasoning steps:
+{steps}
+
+All passages of this version:
+{passages}
+
+Tasks:
+1. For each step, decide whether its supporting passage states, or directly entails without outside
+   knowledge, that the answer to the sub-question is the gold sub-answer.
+   SUPPORTED / NOT_SUPPORTED / UNCLEAR. If SUPPORTED, copy a verbatim quote (at most 40 words) from
+   that passage.
+2. Using only the question and passages above, classify the final answer. VALID if the gold
+   answer is supported and unique, OTHER_ANSWER if a different answer is supported and unique,
+   AMBIGUOUS if multiple incompatible answers are supported, NO_SUPPORTED_ANSWER if the
+   passages support no answer, or UNCLEAR if you cannot determine which case applies.
+
+Return only JSON:
+{"steps":[{"step":1,"verdict":"...","quote":"...","reason":"..."}],
+ "final_answer":{"verdict":"...","reason":"..."}}

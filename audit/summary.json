@@ -1,0 +1,10 @@
+{
+  "removed": {
+    "answerable_lacks_fact": 288,
+    "unanswerable_answered": 24
+  },
+  "candidates": {
+    "checked": 371,
+    "accepted": 312
+  }
+}

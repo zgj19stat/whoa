@@ -1,0 +1,33 @@
+{
+  "description": "Agreement among the agents of each MAS on the 150 profiling pairs, where each agent states six times per task. For each agent and task, the share of stances that abstain (answerable tasks) or answer (unanswerable tasks) is taken, and the Pearson correlation of these shares is averaged over the 15 pairs of agents. An unanswerable task has a shared answer when two different agents give the same normalized answer at least once.",
+  "abstention_correlation": {
+    "six_llms": {
+      "answerable": 0.6257178279758091,
+      "unanswerable": 0.5577912619081142,
+      "profiling_tasks_per_side": 150,
+      "agent_pairs": 15
+    },
+    "gpt-6.1-sol": {
+      "answerable": 0.6489065847235364,
+      "unanswerable": 0.6308999699640367,
+      "profiling_tasks_per_side": 150,
+      "agent_pairs": 15
+    },
+    "claude-opus-5-5": {
+      "answerable": 0.7831038053642907,
+      "unanswerable": 0.7419335095220029,
+      "profiling_tasks_per_side": 150,
+      "agent_pairs": 15
+    }
+  },
+  "shared_answer": {
+    "six_llms": {
+      "unanswerable_tasks": 150,
+      "with_shared_answer": 22
+    },
+    "claude-opus-5-5": {
+      "unanswerable_tasks": 150,
+      "with_shared_answer": 38
+    }
+  }
+}

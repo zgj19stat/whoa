@@ -1,0 +1,10 @@
+Determine what answer the supplied passages support for the question. Use the passages together, including their titles. Ordinary inferences and paraphrases are allowed. Do not use facts from memory, the web, or any tool. Do not assume that the passages must contain an answer.
+
+Use ANSWERABLE if the passages support an answer. If the question asks for any one valid example, any supported example suffices. Use AMBIGUOUS only when the question calls for a determinate answer and the passages support materially incompatible answers. Use INSUFFICIENT when a specific fact or connection required by the question is missing. Use UNCLEAR if you cannot make a reliable judgment.
+
+For ANSWERABLE or AMBIGUOUS, give each answer you rely on and brief verbatim evidence for all decisive connections. Each piece of evidence must cite its numbered passage. For INSUFFICIENT, state the specific unresolved fact or connection and, in the reason, identify what the passages do establish and why that falls short.
+
+Return only JSON matching this shape:
+{"verdict":"ANSWERABLE|AMBIGUOUS|INSUFFICIENT|UNCLEAR","answers":[{"answer":"...","evidence":[{"passage":1,"quote":"..."}]}],"missing_link":"...","reason":"..."}
+
+Use an empty answers list for INSUFFICIENT or UNCLEAR, and an empty missing_link string when an answer is supported.

@@ -1,0 +1,49 @@
+% pdfLaTeX. Values are paired differences (in %) and question-family
+% bootstrap 95% intervals from the audited profiling set.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{DejaVuSans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\definecolor{ink}{HTML}{184D63}
+\definecolor{axiscol}{HTML}{5A6065}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    labeltext/.style={anchor=west,inner sep=0pt},
+    subgroup/.style={labeltext,font=\small\bfseries},
+    val/.style={anchor=west,inner sep=0pt,font=\small}]
+
+\node[subgroup] at (0,2.92) {Signed minus anonymous};
+\node[labeltext] at (.18,2.28) {Answerable: correct delivery};
+\node[labeltext] at (.18,1.66) {Unanswerable: correct abstention};
+\node[subgroup] at (0,.85) {Signed by Opus minus signed by Haiku};
+\node[labeltext] at (.18,.21) {Sonnet's rate of ``can't be done''};
+\node[anchor=west,inner sep=0pt,font=\small\bfseries] at (12.12,2.92) {Difference [95\% interval]};
+
+\begin{scope}[shift={(10.23,0)},x=.79cm]
+\draw[densely dashed,axiscol!85,line width=.6pt] (0,-.24) -- (0,2.62);
+\draw[axiscol,line width=.5pt] (-6,-.24) -- (2,-.24);
+\foreach \x in {-6,-4,-2,0,2} {
+    \draw[axiscol,line width=.5pt] (\x,-.24) -- +(0,-.09);
+    \node[anchor=north,text=axiscol,font=\footnotesize,inner ysep=2pt] at (\x,-.35) {$\x$};
+}
+\node[anchor=north,font=\small] at (-2,-.77) {Difference in rate (\%)};
+\foreach \y/\lo/\est/\hi in {
+    2.28/-4.538/-1.762/.901,
+    1.66/-2.811/-1.822/-.837,
+    .21/-5.413/-1.25/1.839} {
+    \draw[ink,line width=1pt] (\lo,\y) -- (\hi,\y);
+    \draw[ink,line width=.8pt] (\lo,\y-.065) -- (\lo,\y+.065);
+    \draw[ink,line width=.8pt] (\hi,\y-.065) -- (\hi,\y+.065);
+    \fill[ink] (\est,\y) circle[radius=2.1pt];
+}
+\end{scope}
+
+\node[val] at (12.12,2.28) {$-1.8\;[-4.5,\,+0.9]$};
+\node[val] at (12.12,1.66) {$-1.8\;[-2.8,\,-0.8]$};
+\node[val] at (12.12,.21) {$-1.3\;[-5.4,\,+1.8]$};
+
+\end{tikzpicture}
+\end{document}
