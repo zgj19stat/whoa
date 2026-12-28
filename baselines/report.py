@@ -1,4 +1,4 @@
-"""Reapply the three common aggregation rules to the archived decisions."""
+"""Reapply the three common aggregation rules to the recorded decisions."""
 from collections import Counter
 from .stage3_rules import STAGE, baseline, indicators, load_rows, order_for, verifier_prefixes, vote_prefixes
 

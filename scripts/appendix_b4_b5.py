@@ -1,4 +1,4 @@
-"""Personas of one LLM (Appendix B.4, Table B.5) and online estimation without profiling tasks (Appendix B.5, Table B.9)."""
+"""Personas of one LLM (Appendix B.4, Table B.5) and online estimation without profiling tasks (Appendix B.5, Table B.10)."""
 from collections import Counter, defaultdict
 
 import numpy as np
@@ -86,16 +86,6 @@ def whoa_routes(root, stream):
                 unanswerable_answered_by_several=several), first
 
 
-def last_profiles(root, stream, setting):
-    """Theta minus tau at the last re-estimation of each repeat of the online variant."""
-    gaps = []
-    for repeat in range(1, 6):
-        fitted = [w for w in stream(root / "records/online" / setting / f"r{repeat:02}-parameters.jsonl.gz") if w["refit"]]
-        profile = fitted[-1]["parameters"]["profile"]
-        gaps.append([a - b for a, b in zip(profile["theta"], profile["tau"])])
-    return np.mean(gaps, axis=0).tolist()
-
-
 def personas_and_online(root, read, stream, flags, bootstrap, meta, reference, family_index, weights, family_sizes, rates):
     usage = read(root / "records/billing/ablation_usage.json")
     six, whoa_first = whoa_routes(root, stream)
@@ -110,16 +100,11 @@ def personas_and_online(root, read, stream, flags, bootstrap, meta, reference, f
     for name, row in [*personas.items(), *online.items()]:
         if name != "claude-opus-5-5":
             row.pop("paired_R_U")
-        if name not in ("gpt-6.1-sol", "strong"):
+        if name != "gpt-6.1-sol":
             for key in ("answerable_withheld", "all_abstain_tasks", "all_abstain_reviewed_share"):
                 row.pop(key)
         if name == "gpt-6.1-sol":
             for key in ("unanswerable_answered", "unanswerable_answered_by_several"):
                 row.pop(key)
-    profile = read(root / "whoa/parameters.json")["profile"]
-    stage1 = [a - b for a, b in zip(profile["theta"], profile["tau"])]
-    archived = read(root / "results/appendix_b4_b5.json")
     return dict(personas=personas, six_llms=six, online=online,
-                theta_minus_tau=dict(stage1=stage1, strong_last=last_profiles(root, stream, "strong"),
-                                     offline_estimator=archived["online"]["offline_estimator"]["theta_minus_tau"]),
-                archived=archived)
+                profiling_stances=read(root / "results/appendix_b4.json"))

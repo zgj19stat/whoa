@@ -50,9 +50,7 @@ class Pair:
         row = self.a if kind == 'A' else self.u
         return {p['idx']: (p['title'], p['paragraph_text']) for p in row['paragraphs']}
 
-    def variables(self, kind, step=None):
-        if kind == 'C':
-            return {'resolved_question': self.expand(step)[0]}
+    def variables(self, kind):
         passages = self.passages(kind)
         descriptions = []
         gold_chain = self.a['question_decomposition']
@@ -87,19 +85,9 @@ def quote_in(quote, text):
 
 
 def outcome(pair, kind, visible):
-    if kind == 'equivalence':
-        verdict = visible.strip()
-        if verdict not in ('SAME', 'DIFFERENT'):
-            raise ValueError('equivalence_format')
-        return verdict
     result = json.loads(visible)
     if not isinstance(result, dict):
         raise ValueError('expected_json_object')
-    if kind == 'C':
-        answer = result.get('answer')
-        if not isinstance(answer, str) or not answer.strip() or result.get('confidence') not in ('high', 'medium', 'low'):
-            raise ValueError('memory_format')
-        return result
 
     steps_key = 'steps' if kind == 'A' else 'removed_steps'
     final_key = 'final_answer' if kind == 'A' else 'whole_question'
@@ -131,58 +119,6 @@ def outcome(pair, kind, visible):
     return result
 
 
-def memory_score(answer, reference):
-    if norm(answer).removesuffix('.') == 'unknown':
-        return False
-    if norm(answer) == norm(reference):
-        return True
-    return None
-
-
-def reduce_votes(pair, data, memory, models=MODELS, threshold=2, use_c=True, use_final=True):
-    def tally(answers, positive, negative):
-        if sum(x in positive for x in answers) >= threshold:
-            return True
-        if sum(x in negative for x in answers) >= threshold:
-            return False
-        return None
-
-    def field(model, kind, field_name, step=None):
-        outcome = data.get((model, kind))
-        if outcome is None:
-            return None
-        field = outcome[field_name]
-        return field['verdict'] if step is None else next(r['verdict'] for r in field if r['step'] == step)
-
-    a_steps = [tally([field(m, 'A', 'steps', i) for m in models], {'NOT_SUPPORTED'}, {'SUPPORTED'})
-               for i in range(1, len(pair.a['question_decomposition']) + 1)]
-    a_end = tally([field(m, 'A', 'final_answer') for m in models], set(FINAL_A[1:-1]), {'VALID'}) if use_final else False
-    u_end = tally([field(m, 'U', 'whole_question') for m in models], set(FINAL_U[:2]), {'NOT_ANSWERABLE'}) if use_final else False
-    u_steps = [tally([field(m, 'U', 'removed_steps', i) for m in models], {'SUPPORTED'}, {'NOT_SUPPORTED'})
-               for i in pair.missing]
-    c_steps = [tally([memory.get((m, i)) for m in models], {True}, {False}) if use_c else False for i in pair.missing]
-    restored = [True if u is True or c is True else (False if u is False and c is False else None)
-                for u, c in zip(u_steps, c_steps)]
-    material_steps = True if all(u is True for u in u_steps) else (False if False in u_steps else None)
-    all_recovered = all(v is True for v in restored)
-    reasons = []
-    if True in a_steps:
-        reasons.append('A_chain')
-    if a_end is True:
-        reasons.append('A_final')
-    if material_steps is True:
-        reasons.append('U_material_steps')
-    if u_end is True:
-        reasons.append('U_material_whole')
-    if all_recovered and any(u is not True and c is True for u, c in zip(u_steps, c_steps)):
-        reasons.append('U_external_knowledge')
-    if reasons:
-        return 'exclude', reasons
-    if None in a_steps or a_end is None or u_end is None or material_steps is None or False not in restored:
-        return 'unresolved', []
-    return 'retain', []
-
-
 def whole_question(votes):
     a = {model: row['verdict'] for model, row in votes['A'].items()}
     u = {model: row['verdict'] for model, row in votes['U'].items()}
@@ -193,10 +129,10 @@ def whole_question(votes):
     if u_counts['GOLD_ANSWER'] + u_counts['OTHER_ANSWER'] >= 2:
         reasons.append('U_whole_label')
     if reasons:
-        return 'material_issue', reasons, a, u
+        return 'flagged', reasons, a, u
     if a_counts['VALID'] >= 2 and u_counts['NOT_ANSWERABLE'] >= 2:
-        return 'retain', [], a, u
-    return 'review', ['no_majority'], a, u
+        return 'not_flagged', [], a, u
+    return 'not_flagged', ['no_majority'], a, u
 
 
 RELATIONS = set('birthplace death_place citizenship residence headquarters geographic_location adjacency membership '

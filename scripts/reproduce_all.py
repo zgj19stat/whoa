@@ -18,6 +18,7 @@ from baselines.mmaqa_csc import conformal_thresholds, csc_outcomes, mmaqa_outcom
 from scripts.appendix_b4 import size_ablation, verify_profiling_subsets, threshold_sensitivity
 from scripts.appendix_b4_b5 import PERSONAS, personas_and_online
 from scripts.running_cost import metered_cost, per_thousand
+from scripts.shared_profile import shared_profile
 
 
 def read(path):
@@ -85,9 +86,7 @@ def main(root, coordinates):
         else:
             row = billing["deployment"][f"{arm}/{setting}"]
         assert row["calls"] == calls
-        usd = per_thousand(metered_cost(rates, row["by_model"]), calls, row["missing"], 15000)
-        tokens = row["token_total"] * calls / row["token_observations"] / 15000000
-        return usd, tokens
+        return per_thousand(metered_cost(rates, row["by_model"]), calls, row["missing"], 15000)
 
     for arm, folder in sources.items():
         for rep in range(1, 6):
@@ -124,7 +123,7 @@ def main(root, coordinates):
     assert len(meta) == 15000 and all(results.keys() == meta.keys() for results in chosen.values())
     with coordinates.open() as src:
         points = list(csv.DictReader(src))
-    table1, table4, appendix, family_rates = {}, {}, {}, {}
+    table1, table_b2, appendix, family_rates = {}, {}, {}, {}
     fams = sorted({v[2] for v in meta.values()})
     fidx = {f:i for i, f in enumerate(fams)}
     n_f = np.zeros(len(fams), dtype=int)
@@ -156,10 +155,10 @@ def main(root, coordinates):
     for (arm, setting), values in family_rates.items():
         diff = values - ref
         if setting == table_settings[arm] and arm != "WHOA":
-            table4[arm] = {}
+            table_b2[arm] = {}
             for i,label in [(0, "Err"), (2, "Acc")]:
                 v = diff[:,i:i+2].sum(axis=1)
-                table4[arm][label] = [100*v.sum()/15000, *bootstrap(v, m, 2*n_f)]
+                table_b2[arm][label] = [100*v.sum()/15000, *bootstrap(v, m, 2*n_f)]
         if setting == appendix_settings.get(arm):
             metrics = {"irt_router": ("R_U",), "ds_vote": ("R_U",), "mmaqa": ("R_A",),
                        "debate_csc": ("R_U",), "ears": ("R_A", "R_U")}[arm]
@@ -176,7 +175,7 @@ def main(root, coordinates):
                     baseline_settings=len(totals)-1,
                     both_errors_strictly_lower=sum(bool(np.all(v[:2]<totals["WHOA","WHOA"][:2]))
                                                    for (arm,_),v in totals.items() if arm!="WHOA"))
-    table5 = {}
+    table_b3 = {}
     for price in ("0.01","0.02","0.03","0.04","0.05"):
         sums = np.zeros(4, int)
         calls = reviews = 0
@@ -192,10 +191,10 @@ def main(root, coordinates):
                 reviews += len(r["claims"])+int(bool(r["review"]))
         assert keys == meta.keys()
         ra, ru, ca, cu = sums
-        table5[price] = dict(R_A=ra/75,R_U=ru/75,Err=(ra+ru)/150,Acc=(ca+cu)/150,
-                             calls_per_task=calls/15000,usd_per_1000_tasks=setting_usage("WHOA", price, calls)[0])
+        table_b3[price] = dict(R_A=ra/75,R_U=ru/75,Err=(ra+ru)/150,Acc=(ca+cu)/150,
+                             calls_per_task=calls/15000,usd_per_1000_tasks=setting_usage("WHOA", price, calls))
         if price == "0.02":
-            table5[price].update(review_calls=reviews, calls=calls, review_share=100*reviews/calls)
+            table_b3[price].update(review_calls=reviews, calls=calls, review_share=100*reviews/calls)
         totals["WHOA",price] = sums
         call_counts["WHOA",price] = calls
     verify_profiling_subsets(root, stream)
@@ -204,14 +203,13 @@ def main(root, coordinates):
                              bootstrap, billing, rates)
     teams, team_counts = ablation("team_size")
     size_rows, _ = ablation("profiling_size")
-    base = table5["0.02"]
+    base = table_b3["0.02"]
     teams["6"] = dict(table1["WHOA"], R_A=base["R_A"], R_U=base["R_U"],
                       usd_per_1000_tasks=base["usd_per_1000_tasks"])
     for size, counts in team_counts.items():
         totals["WHOA-team", size] = counts
     assert len(points) == 123
     assert {(r["source_key"], r["setting"]) for r in points} == (set(call_counts) | {("WHOA-team",k) for k in team_counts})
-    baseline_tokens = []
     for row in points:
         arm, setting = key = row["source_key"], row["setting"]
         counts = totals[key]
@@ -221,17 +219,12 @@ def main(root, coordinates):
         if arm == "WHOA-team":
             usd = teams[setting]["usd_per_1000_tasks"]
         else:
-            usd, token_rate = setting_usage(arm, setting, call_counts[key])
-            if arm != "WHOA":
-                baseline_tokens.append(token_rate)
-            elif setting == "0.02":
-                appendix["WHOA_thousand_tokens_per_task"] = token_rate
+            usd = setting_usage(arm, setting, call_counts[key])
         plotted = float(row["usd_per_1000_tasks"])
         if arm == "WHOA-team":
             assert round(usd, 2) == round(plotted, 2), (key, usd, plotted)
         else:
             assert abs(usd - plotted) < 1e-7, (key, usd, plotted)
-    appendix["baseline_thousand_tokens_per_task"] = [min(baseline_tokens),max(baseline_tokens)]
     appendix.update(mmaqa_qualified_idk=terms["mmaqa"]["qualified_idk"],
                     mmaqa_abstention=100*(terms["mmaqa"]["mark"]+terms["mmaqa"]["withhold"])/15000,
                     csc_thresholds={setting: dict(R_A=totals["debate_csc",setting][0]/75,
@@ -240,10 +233,11 @@ def main(root, coordinates):
     size_rows["150"] = {k:base[k] for k in ("R_A","R_U","Err","Acc","usd_per_1000_tasks")}
     size_rows["150"]["PAcc"] = table1["WHOA"]["PAcc"][0]
     extended = personas_and_online(root, read, stream, flags, bootstrap, meta, ref, fidx, m, n_f, rates)
-    return dict(table1=table1, table2=dict(sorted(teams.items())), table4=table4, table5=table5,
-                table6=size_rows, sensitivity=threshold_sensitivity(root/"results/threshold_grid.csv"),
+    shared = shared_profile(root, read, stream, flags, rates, table1["irt_router"])
+    return dict(table1=table1, table2=dict(sorted(teams.items())), table_b2=table_b2, table_b3=table_b3,
+                table_b7=size_rows, shared_profile=shared, sensitivity=threshold_sensitivity(root/"results/threshold_grid.csv"),
                 profiling_usd={arm:metered_cost(rates,v) for arm,v in billing["profiling"].items()},
-                appendix=appendix, appendix_b4_b5=extended)
+                appendix=appendix, personas_and_online=extended)
 
 
 def exploratory(repository):
@@ -285,15 +279,13 @@ def audit(root):
     candidate_ids = {r["pair"] for r in candidates}
     assert len(candidate_ids) == len(candidates) and candidate_ids.isdisjoint(r["pair"] for r in orig)
     assert {r["pair"] for r in candidates if r["retained"]} == {r["pair"] for r in final if r.get("replacement")}
-    receipt = read(root/"audit/replacements.json")
-    assert len(candidates) == receipt["candidates_checked"]
-    assert sum(r["retained"] for r in candidates) == receipt["accepted"]
-    first = Counter(r["decision"] for r in stream(root/"audit/first_blind_decisions.jsonl"))
-    follow=read(root/"audit/followup.json")
-    reasons={r["reasons"][0]:r["pairs"] for r in follow["followup_exclusion_reasons"]}
-    return dict(original=len(orig),flagged=sum(r["status"]=="material_issue" for r in orig),
-                table3={f"{s}-{h}":[kept[s,h],original[s,h]-kept[s,h],added[s,h]] for s,h in sorted(kept)},
-                reasons=[first["clear_A"]+reasons["A_missing_fact"],first["clear_U"]+reasons["U_supported_answer"]],
+    summary = read(root/"audit/summary.json")
+    assert len(candidates) == summary["candidates"]["checked"]
+    assert sum(r["retained"] for r in candidates) == summary["candidates"]["accepted"]
+    assert sum(summary["removed"].values()) == sum(r["final_decision"]=="exclude" for r in orig)
+    return dict(original=len(orig),flagged=sum(r["status"]=="flagged" for r in orig),
+                table_b1={f"{s}-{h}":[kept[s,h],original[s,h]-kept[s,h],added[s,h]] for s,h in sorted(kept)},
+                reasons=[summary["removed"][k] for k in ("answerable_lacks_fact","unanswerable_answered")],
                 candidates=len(candidates),added=sum(added.values()),
                 added_dev=sum(bool(r.get("replacement")) and r["source"]=="dev" for r in final))
 
@@ -319,13 +311,13 @@ def verify_expected(result):
     for arm, expected in paired_expected.items():
         for i,metric in enumerate(("Err","Acc")):
             for j,stat in enumerate(("difference","lower","upper")):
-                check("Table B.2",f"{arm} {metric} {stat}",result["table4"][arm][metric][j],expected[3*i+j])
+                check("Table B.2",f"{arm} {metric} {stat}",result["table_b2"][arm][metric][j],expected[3*i+j])
     asking_cost_expected = {"0.01":[17.95,7.84,12.89,83.41,2.70,38.61],"0.02":[17.73,7.77,12.75,83.47,2.46,35.76],
           "0.03":[17.75,7.95,12.85,83.36,2.21,34.14],"0.04":[17.79,7.84,12.81,83.41,2.12,33.25],
           "0.05":[17.75,7.87,12.81,83.43,2.07,32.41]}
     for price, expected in asking_cost_expected.items():
         for metric, target in zip(("R_A","R_U","Err","Acc","calls_per_task","usd_per_1000_tasks"),expected):
-            check("Table B.3",f"{price} {metric}",result["table5"][price][metric],target)
+            check("Table B.3",f"{price} {metric}",result["table_b3"][price][metric],target)
     a=result["appendix"]
     for arm,metric,expected in [("irt_router","R_U",[10.83,7.22,13.27]),("ears","R_A",[8.48,5.36,10.60]),
                                 ("ears","R_U",[4.19,3.14,5.49]),("ds_vote","R_U",[8.51,6.77,9.89]),
@@ -349,19 +341,17 @@ def verify_expected(result):
                          "75":[18.45,7.65,13.05,83.10,67.20,38.77],
                          "150":[17.73,7.77,12.75,83.47,67.95,35.76]}.items():
         for metric,target in zip(("R_A","R_U","Err","Acc","PAcc","usd_per_1000_tasks"),targets):
-            check("Table B.6", f"{size} pairs {metric}", result["table6"][size][metric], target)
-    for label,raw,target in zip(("difference","lower","upper"), result["table6"]["75"]["paired_Err"], (.30,-.05,.60)):
-        check("B.4", f"75 pairs Err {label}", raw, target)
+            check("Table B.7", f"{size} pairs {metric}", result["table_b7"][size][metric], target)
     targets = {(0.50,0):(5.60,-3.47,1.07,-.93), (.80,0):(5.43,-3.57,.93,-.82),
                (.85,0):(2.50,-1.33,.58,-.48), (.875,0):(.8,-.33,.23,-.25), (.9,0):(0,0,0,0),
                (.925,0):(-.13,0,-.07,.07), (.95,0):(-.13,.10,-.02,0), (.99,0):(-.20,.10,-.05,.03),
                (.9,.1):(.30,-.40,-.05,.05), (.9,.2):(.43,-.60,-.08,.08),
                (.9,.3):(.70,-.80,-.05,.05), (.9,.4):(.87,-1,-.07,.07)}
     sensitivity = result["sensitivity"]
-    for row in sensitivity["table7"]:
+    for row in sensitivity["table_b8"]:
         point = row["mark"],row["gain"]
         for metric,target in zip(("R_A","R_U","Err","Acc"),targets[point]):
-            check("Table B.7", f"{point} {metric}", row[metric], target)
+            check("Table B.8", f"{point} {metric}", row[metric], target)
     assert round(max(sensitivity["max_Err_reduction"],sensitivity["max_Acc_increase"]),2) <= .13
     for size, target in {"4": [15.51,.13,80.13,.13,61.92,.31,15.80,22.37,8.65],
                          "6": [12.75,.47,83.47,.46,67.95,.66,35.76,17.73,7.77],
@@ -379,24 +369,39 @@ def verify_expected(result):
     for method,expected in (("WHOA",16),("CSC",43)):
         usd = result["profiling_usd"][method]
         assert round(usd) == expected
-        check("B.3", method+" one-time profiling USD", usd, expected, tolerance=.5)
-    for name,raw,target in zip(("WHOA","baseline minimum","baseline maximum"),
-                               [a["WHOA_thousand_tokens_per_task"],*a["baseline_thousand_tokens_per_task"]],
-                               (11.2,4.1,27.7)):
-        assert round(raw,1) == target
-        check("B.3",name+" thousand tokens per task",raw,target,tolerance=.05)
+        check("B.3", method+" profiling USD", usd, expected, tolerance=.5)
     counts=result["audit"]
     for group, expected in {"cal-2":[45,5,5],"cal-3":[40,10,10],"cal-4":[42,8,8],"eval-2":[437,63,63],
                            "eval-3":[371,129,129],"eval-4":[403,97,97]}.items():
-        for field,value,target in zip(("kept","removed","added"),counts["table3"][group],expected):
+        for field,value,target in zip(("kept","removed","added"),counts["table_b1"][group],expected):
             check("Table B.1",group+" "+field,value,target,0)
     for field,i,target in [("kept",0,1338),("removed",1,312),("added",2,312)]:
-        check("Table B.1","Total "+field,sum(row[i] for row in counts["table3"].values()),target,0)
+        check("Table B.1","Total "+field,sum(row[i] for row in counts["table_b1"].values()),target,0)
     for key,target in [("original",1650),("flagged",1131),("candidates",371),("added",312),("added_dev",8)]:
         check("B.1",key,counts[key],target,0)
     for i,target in enumerate([288,24]):
         check("B.1",("Answerable missing fact","Unanswerable supported answer")[i],counts["reasons"][i],target,0)
-    extended = result["appendix_b4_b5"]
+    sharing = result["shared_profile"]
+    row = sharing["shared"]
+    changes = row["shared_minus_one_per_agent"]
+    for metric, target in dict(R_A=20.15, R_U=7.68, Err=13.91, Acc=82.13, PAcc=65.35).items():
+        check("Table B.6", f"shared profile {metric}", row[metric][0], target)
+    check("Table B.6", "shared profile calls per task", row["calls_per_task"], 3.63)
+    check("Table B.6", "shared profile USD per 1,000 tasks", row["usd_per_1000_tasks"], 36.38)
+    for metric, expected in dict(Err=(1.16, .59, 1.61), PAcc=(-2.60, -3.57, -1.16), R_A=(2.41, 1.35, 3.27)).items():
+        for stat, raw, target in zip(("difference", "lower", "upper"), changes[metric], expected):
+            check("Table B.6" if metric == "Err" else "B.4", f"shared profile {metric} {stat}", raw, target)
+    for metric, target in dict(Err=48, PAcc=71).items():
+        check("B.4", f"shared profile, share of the lead in {metric} (%)", sharing["share_of_lead"][metric], target, .5)
+    for name, targets in dict(one_per_agent=(1812, 1003, 56.5, 286), shared=(1812, 1152, 31.5, 7889)).items():
+        count = sharing["first_agent_abstains"][name]
+        check("B.4", f"{name} runs in which another agent than Claude Opus 5.5 abstains first", count["runs"], targets[0], 0)
+        check("B.4", f"{name} over-abstentions in these runs", count["over_abstentions"], targets[1], 0)
+        check("B.4", f"{name} next agent answers (%)", 100*count["next_answers"]/count["runs"], targets[2], .05)
+        check("B.4", f"{name} formal reviews", sharing["formal_reviews"][name], targets[3], 0)
+    assert sharing["first_agent_abstains"]["one_per_agent"]["next_is_opus"] == 1812
+    check("B.4", "additional over-abstentions with the shared profile", sharing["additional_over_abstentions"], 181, 0)
+    extended = result["personas_and_online"]
     labels = ("R_A", "R_U", "Err", "Acc", "PAcc", "USD per 1,000 tasks", "Err difference", "Err lower", "Err upper")
     def table_values(row):
         return [row["R_A"], row["R_U"], row["Err"][0], row["Acc"][0], row["PAcc"][0], row["usd_per_1000_tasks"], *row["paired_Err"]]
@@ -408,7 +413,7 @@ def verify_expected(result):
     for label, raw, target in zip(("difference", "lower", "upper"), opus["paired_R_U"], (1.43, .28, 2.59)):
         check("B.4", f"claude-opus-5-5 x 6 R_U {label}", raw, target)
     check("B.4", "claude-opus-5-5 x 6 running cost over six LLMs",
-          opus["usd_per_1000_tasks"]/result["table5"]["0.02"]["usd_per_1000_tasks"], 1.7, .05)
+          opus["usd_per_1000_tasks"]/result["table_b3"]["0.02"]["usd_per_1000_tasks"], 1.7, .05)
     for name in PERSONAS:
         first = extended["personas"][name]["first_agent"]
         assert len(first) == 6 and sum(first.values()) == 15000
@@ -417,16 +422,15 @@ def verify_expected(result):
     check("B.4", "answers withheld on answerable tasks, gpt-6.1-sol x 6", sol["answerable_withheld"], 1573, 0)
     assert sol["all_abstain_reviewed_share"] > 50  # most tasks on which every stance abstains go to a formal review
     check("B.4", "answers withheld on answerable tasks, six LLMs", six["answerable_withheld"], 159, 0)
-    for label, row, runs, share in (("claude-opus-5-5 x 6", opus, 690, 80), ("six LLMs", six, 583, 64)):
-        check("B.4", f"answers delivered on unanswerable tasks, {label}", row["unanswerable_answered"], runs, 0)
-        check("B.4", f"share of these with two or more answering agents, {label}",
+    for label, row, share in (("claude-opus-5-5 x 6", opus, 80), ("six LLMs", six, 64)):
+        check("B.4", f"answers delivered on unanswerable tasks, share with two or more answering agents (%), {label}",
               100*row["unanswerable_answered_by_several"]/row["unanswerable_answered"], share, .5)
-    archived = extended["archived"]["personas"]
+    stored = extended["profiling_stances"]
     for team, targets in {"gpt-6.1-sol": (.65, .63), "claude-opus-5-5": (.78, .74), "six_llms": (.63, .56)}.items():
         for side, target in zip(("answerable", "unanswerable"), targets):
-            check("B.4", f"{team} abstention correlation, {side}", archived["abstention_correlation"][team][side], target, .005)
+            check("B.4", f"{team} abstention correlation, {side}", stored["abstention_correlation"][team][side], target, .005)
     for team, target in (("claude-opus-5-5", 25.3), ("six_llms", 14.7)):
-        shared = archived["shared_answer"][team]
+        shared = stored["shared_answer"][team]
         check("B.4", f"{team} shared answers on unanswerable profiling tasks",
               100*shared["with_shared_answer"]/shared["unanswerable_tasks"], target, .05)
     online = extended["online"]
@@ -437,23 +441,12 @@ def verify_expected(result):
                           "weak": [17.97, 17.12, 17.55, 78.27, 59.60, 32.22, 4.79, 3.34, 5.75],
                           "weak_first_300": [25.60, 9.17, 17.39, 79.39, 60.36, 19.09, 4.63, 3.42, 5.49]}.items():
         for label, raw, target in zip(labels, table_values(online[name]), targets):
-            check("Table B.9", f"{name} {label}", raw, target)
+            check("Table B.10", f"{name} {label}", raw, target)
     baselines = [row for arm, row in result["table1"].items() if arm != "WHOA"]
-    for name in ("strong", "strong_first_300"):
+    for name in ("strong", "strong_first_300", "medium"):
         row = online[name]
         assert row["Err"][0] < min(b["Err"][0] for b in baselines)
         assert row["Acc"][0] > max(b["Acc"][0] for b in baselines) and row["PAcc"][0] > max(b["PAcc"][0] for b in baselines)
-    strong = online["strong"]
-    assert strong["all_abstain_reviewed_share"] > 50 and strong["answerable_withheld"] > six["answerable_withheld"]
-    gaps = extended["theta_minus_tau"]
-    check("B.5", "Claude Opus 5.5 theta minus tau, Stage 1", gaps["stage1"][0], 6.67)
-    check("B.5", "Claude Opus 5.5 theta minus tau, last re-estimation with strong feedback", gaps["strong_last"][0], 5.11)
-    assert all(1 <= a-b <= 3 for a, b in zip(gaps["stage1"], gaps["strong_last"]))
-    check("B.5", "offline estimator theta minus tau, minimum", min(gaps["offline_estimator"]), 1.36)
-    check("B.5", "offline estimator theta minus tau, maximum", max(gaps["offline_estimator"]), 3.56)
-    medians = extended["archived"]["online"]["posterior_after_two_abstentions"]
-    for name, target in (("strong", .80), ("WHOA", .93)):
-        check("B.5", f"median posterior after two abstentions, {name}", medians[name]["median"], target, .005)
     return checked
 
 
@@ -466,7 +459,7 @@ def reproduce(output=None):
     checks=verify_expected(result)
     assert all(row["pass_check"] for row in checks), [row for row in checks if not row["pass_check"]]
     assert all(row["match"] for row in result["exploratory"]), result["exploratory"]
-    principal=result["table5"]["0.02"]
+    principal=result["table_b3"]["0.02"]
     assert (principal["review_calls"],principal["calls"])==(1860,36920)
     result["comparisons"] = checks
     if output:

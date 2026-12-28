@@ -1,4 +1,4 @@
-from .fitting_io import BASE, sys, read, batches, inputs, material, MODELS, RATES, frozen, sha, save
+from .fitting_io import BASE, sys, read, batches, inputs, material, MODELS, RATES, save_once, sha, save
 import numpy as np
 
 def route(cal):
@@ -52,7 +52,7 @@ def route(cal):
         return {k:dict(prob=p.tolist(),rank=torch.argsort(-p,stable=True).tolist(),
                        cost_rank=torch.argsort(-(p-.25*prices),stable=True).tolist()) for k,p in zip(ids,probs)}
     pred=ranks(x,rid)
-    frozen(folder/'fit.json',dict(samples=len(yy),families=len({cal_keys[row['record_id']]['family'] for row in cal}),
+    save_once(folder/'fit.json',dict(samples=len(yy),families=len({cal_keys[row['record_id']]['family'] for row in cal}),
            question_input='question then passages in supplied order, first 512 WordPiece tokens, CLS',
            profiles=profiles,epochs=9,dimensions=25,neighbors=5,cold_mix=.3,batch=512,
            upstream='https://github.com/Mercidaiha/IRT-Router',module_sha256=sha(BASE.parent/'vendor/author_mirt.py'),

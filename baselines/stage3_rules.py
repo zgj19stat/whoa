@@ -4,7 +4,6 @@ from pathlib import Path
 P3=Path(__file__).resolve().parents[1]/"records/whoa"
 STAGE=P3/"evaluation/stage3"
 BASE=P3/"first_answer"
-ORDERS=P3/"evaluation/baseline_orders.jsonl"
 
 
 METRICS = ('A_over','U_error','A_correct','U_abstain')

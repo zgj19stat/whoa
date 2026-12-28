@@ -1,4 +1,4 @@
-"""Apply the frozen delivery and equivalence grades to terminal actions."""
+"""Apply the recorded delivery and equivalence grades to terminal actions."""
 
 
 def score(bank,states,keys,tag):

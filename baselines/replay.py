@@ -41,7 +41,7 @@ def verify(repeat):
     keys = {r["record_id"]:r for r in load_rows(materials / "evaluation_keys.jsonl")}
     routes = read(ROOT / "baselines/irt_router/routing.json")
     params = read(ROOT / "baselines/ds_vote/parameters.json")
-    results = replay(records["ds_vote"],routes,params,Judgments(records),keys,False)
+    results = replay(records["ds_vote"],routes,params,Judgments(records),keys)
     for method in methods:
         equal(records[method],results[method])
     return len(keys)

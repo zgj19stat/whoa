@@ -1,4 +1,4 @@
-"""Compare all empirical plotting coordinates for Figures B.1 through B.3 with their archived counts."""
+"""Compare all empirical plotting coordinates for Figures B.1 through B.3 with the stored counts."""
 from collections import Counter, defaultdict
 import csv
 import json

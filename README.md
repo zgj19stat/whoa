@@ -4,15 +4,15 @@
 
 [Paper on arXiv (2612.10746)](https://arxiv.org/abs/2612.10746)
 
-WHOA uses agent profiles to distinguish a task that the supplied evidence cannot resolve from a task that one agent cannot solve. Its Attributor updates the probability of task-level unanswerability from the observed stances and checks. For each unfinished task, its Router selects the agent and query with the greatest expected gain when that gain exceeds the asking cost λ. The code and frozen parameters are in [whoa](whoa/).
+When an agent of a multi-agent system (MAS) reports “can't be done”, either the task cannot be done or that agent cannot do it. WHOA tells the two apart by who abstained. Stage 1 estimates a profile of each agent on a few labeled profiling tasks. In Stage 2, the Attributor reads each abstention against the profile of its agent and updates the probability that the task is unanswerable, and the Router asks the agent and the query with the largest expected gain as long as this gain exceeds the asking cost λ. The method is in [whoa](whoa/), and its version for ProloNg is in [prolong](prolong/).
 
-[![Figure 1(b). The running-cost dial cycles through the four-, six- and eight-agent WHOA teams against the frontier fitted to 116 baseline settings.](figures/readme/frontier.gif)](https://zgj19stat.github.io/whoa/)
+[![Figure 1(b). The running-cost dial cycles through WHOA with four, six and eight agents against the frontier fitted to 116 baseline settings.](figures/readme/frontier.gif)](https://zgj19stat.github.io/whoa/)
 
-[Drag the running-cost dial](https://zgj19stat.github.io/whoa/) to compare the three teams in Figure 1(b).
+[Drag the running-cost dial](https://zgj19stat.github.io/whoa/) to compare WHOA with four, six and eight agents in Figure 1(b).
 
 ## Why attribution matters
 
-The same “can't be done” reply can come from an agent that lacks the ability to answer or from a task that lacks the evidence. Figure 1(a) shows one of each.
+The same “can't be done” can come from an agent that lacks the ability to answer or from a task that lacks the evidence. Figure 1(a) shows one of each.
 
 <p align="center">
   <a href="figures/whoa_motivation.pdf"><img src="figures/readme/motivation.png" width="580" alt="Figure 1(a). Two agents report the same cause on an answerable and an unanswerable version of a MuSiQue task."></a>
@@ -20,9 +20,13 @@ The same “can't be done” reply can come from an agent that lacks the ability
 
 ## Main results
 
-[![Figure 3. Over- and under-abstention, correct delivery and correct abstention, and average error against USD per 1,000 evaluation tasks for WHOA and eight baselines.](figures/readme/main_results.png)](figures/MuSiQue/exp_main_scatter.pdf)
+Both benchmarks consist of pairs of an answerable and an unanswerable task. Err averages the over-abstention rate on answerable tasks and the under-abstention rate on unanswerable tasks. Acc also requires delivered answers to be correct, and PAcc is the share of pairs whose two tasks are both handled correctly. Each entry is a percentage, with the standard deviation over five repeats in parentheses, and each baseline uses its setting with the lowest Err.
 
-Each entry is a percentage, with the sample standard deviation over five repeats in parentheses. Each baseline uses its lowest evaluation Err setting. WHOA uses λ = 0.02.
+### MuSiQue-Audited
+
+Multi-hop question answering with six agents, 150 profiling pairs and 1,500 evaluation pairs. WHOA uses λ = 0.02.
+
+[![Figure 3. Over- and under-abstention, correct delivery and correct abstention, and average error against the running cost for WHOA and eight baselines on MuSiQue-Audited.](figures/readme/main_results.png)](figures/MuSiQue/exp_main_scatter.pdf)
 
 | Method | Err | Acc | PAcc |
 |---|---:|---:|---:|
@@ -36,49 +40,62 @@ Each entry is a percentage, with the sample standard deviation over five repeats
 | Weighted Vote | 15.89 (0.39) | 80.54 (0.41) | 62.76 (0.79) |
 | WHOA | **12.75 (0.47)** | **83.47 (0.46)** | **67.95 (0.66)** |
 
-MM-AQA uses MAS-Itr with Claude Opus 5.5 as Verifier, up to three rounds and confidence threshold 0. CSC uses miscoverage α = 0.15 in the table. Its filled marker in Figure 3 is the prespecified α = 0.05. [All baseline settings (Figure B.4)](figures/MuSiQue/exp_baseline_settings.pdf)
+Err keeps falling as the MAS grows. The running cost is in US dollars per 1,000 tasks at the Amazon Bedrock prices of November 2026.
 
-### Team size and running cost
-
-Table 2 compares three WHOA teams at λ = 0.02 on the same 1,500 evaluation pairs. Percentages are means over five repeats, with sample standard deviations in parentheses. Running cost uses the November 2026 Amazon Bedrock prices and excludes the grading judge.
-
-| Agents | Err (%) | Acc (%) | PAcc (%) | USD per 1,000 tasks |
+| Agents | Err | Acc | PAcc | Running cost |
 |---:|---:|---:|---:|---:|
 | 4 | 15.51 (0.13) | 80.13 (0.13) | 61.92 (0.31) | 15.80 |
 | 6 | 12.75 (0.47) | 83.47 (0.46) | 67.95 (0.66) | 35.76 |
 | 8 | 10.43 (0.31) | 85.85 (0.33) | 72.51 (0.71) | 73.45 |
 
-The four-agent team drops Claude Opus 5.5 and GPT-6.1 Sol from the six-agent team. The eight-agent team adds Claude Fable 5.2 and GPT-6.2 Astra. Over-abstention falls from 22.37% to 17.73% to 13.15% across the three teams.
+### ProloNg
 
-### Profiling and threshold sensitivity
+Long deductions over Prolog programs of thousands of rules and facts, with five agents, 100 profiling pairs and 1,000 evaluation pairs. An answer gives one path of the proof, which code grades. WHOA uses λ = 0.01.
 
-At λ = 0.02, WHOA's Err was 14.42%, 13.54%, 13.05% and 12.75% with 15, 30, 75 and 150 profiling pairs, respectively. The 75-pair setting differed from the full setting by 0.30% (paired 95% interval −0.05% to 0.60%).
+[![Figure C.1. Over- and under-abstention, correct delivery and correct abstention, and average error against the running cost for WHOA and seven baselines on ProloNg.](figures/readme/prolong_results.png)](figures/ProloNg/exp_prolong_scatter.pdf)
 
-On the profiling tasks, the largest reduction in Err and the largest increase in Acc across 357 threshold combinations were each 0.13% relative to the fixed thresholds (0.90, 0). Each combination uses 6,000 held-out stance replays. [Appendix B.4 reproduction details](docs/REPRODUCE.md#appendix-b4) · [Full threshold grid](results/threshold_grid.csv)
+| Method | Err | Acc | PAcc |
+|---|---:|---:|---:|
+| First Answer | 39.12 (1.11) | 58.89 (0.99) | 31.66 (1.11) |
+| All-Approve | 37.52 (1.46) | 61.32 (1.24) | 31.88 (2.04) |
+| Majority Vote | 28.29 (0.82) | 69.69 (0.74) | 41.72 (1.27) |
+| MM-AQA | 14.48 (0.53) | 85.03 (0.52) | 71.50 (0.93) |
+| MIRT-Router | 16.58 (0.48) | 78.65 (0.97) | 62.52 (1.65) |
+| EARS | 15.98 (0.60) | 79.19 (1.07) | 63.18 (1.81) |
+| Weighted Vote | 15.00 (0.53) | 83.76 (0.58) | 70.42 (1.00) |
+| WHOA | **10.98 (0.61)** | **88.06 (0.75)** | **78.28 (1.39)** |
 
-### Personas and online estimation
+| Agents | Err | Acc | PAcc | Running cost |
+|---:|---:|---:|---:|---:|
+| 3 | 20.97 (0.42) | 78.34 (0.36) | 61.52 (0.79) | 98 |
+| 5 | 10.98 (0.61) | 88.06 (0.75) | 78.28 (1.39) | 363 |
+| 7 | 2.03 (0.33) | 97.92 (0.32) | 95.88 (0.64) | 810 |
 
-Six personas of one LLM do not replace six LLMs. With six personas of GPT-6.1 Sol, Err rises by 3.72% (paired 95% interval 2.76% to 4.51%). With six personas of Claude Opus 5.5, Err is also higher while the running cost is 1.7 times that of six LLMs. [Personas](whoa/personas.json)
+### Ablations and online estimation on MuSiQue-Audited
 
-Without profiling tasks, the online variant of WHOA estimates its parameters during deployment by the EM algorithm from feedback on whether each closed task is answerable. It reaches an Err of 13.69%, or 13.72% when this feedback stops after the first 300 tasks, and both settings outperform every baseline in Err, Acc and PAcc. Appendix B.5 also reports medium and weak feedback. [Estimator](whoa/online_em.py) · [Feedback levels](whoa/online_feedback.py) · [Reproduction details](docs/REPRODUCE.md#personas-and-online-estimation)
+- **Who abstained.** When the six agents share one profile, Err rises by 1.16 points (paired 95% interval 0.59 to 1.61) and PAcc falls by 2.60 points. These losses are 48% and 71% of the lead of WHOA over the best baseline.
+- **Different LLMs.** With six personas of GPT-6.1 Sol instead of six LLMs, Err rises by 3.72 points (2.76 to 4.51). Six personas of Claude Opus 5.5 need 1.7 times the running cost of six LLMs for about the same Err.
+- **Few profiling tasks.** With only 15 profiling pairs, WHOA reaches an Err of 14.42% and outperforms every baseline in Err, Acc and PAcc.
+- **No profiling tasks.** The online variant estimates its parameters during deployment from feedback on whether each closed task is answerable. It reaches an Err of 13.69%, or 13.72% when the feedback stops after the first 300 tasks.
 
 ## Reproduce the paper
 
-Install Python, the packages below, and the `zstd` command. The numerical reproduction was tested with Python 3.9.1. From this checkout, run:
+Install Python, the packages below and the `zstd` command. From this checkout, run:
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 scripts/download_trajectories.py
 python3 -B scripts/reproduce_all.py
+python3 -B scripts/reproduce_prolong.py
 ```
 
-The first script downloads the versioned records archives and verifies each file. The second runs offline and checks every numerical table of the paper, the text comparisons, the 116 baseline settings, WHOA across five asking costs and three team sizes, the two MAS of personas and the six online settings. The checked values, full-precision differences, and intervals are in [results/paper.json](results/paper.json). For dataset reconstruction, policy replay, and individual figures see [the reproduction guide](docs/REPRODUCE.md). The [release records](https://github.com/zgj19stat/whoa/releases/tag/v2.0.0) contain the decisions and token counts used in the paper.
+The second command downloads the [records](https://github.com/zgj19stat/whoa/releases/tag/v3.0.0) and verifies each file. The last two run offline without model calls and take about a minute each. They recompute the numbers of the paper on MuSiQue-Audited and ProloNg from the records and compare them with the printed values. Their results are in [results/paper.json](results/paper.json) and [results/prolong.json](results/prolong.json). [The reproduction guide](docs/REPRODUCE.md) covers the individual tables and figures, the reconstruction of the tasks and the replay of the decisions.
 
 ## Data and attribution
 
-MuSiQue-Audited comprises 150 profiling pairs and 1,500 evaluation pairs. Each pair has an answerable and an unanswerable version. Download the official MuSiQue-Full v1.0 files to reconstruct their text. The derived manifests retain their CC BY 4.0 attribution. [Data license and original authors](DATA_LICENSE.md)
+MuSiQue-Audited is distributed as manifests that select, pair and audit records of MuSiQue. Download the official MuSiQue-Full v1.0 files to reconstruct the text. The ProloNg tasks are generated with the generator of ProloNg and are part of the records. [Data licenses and original authors](DATA_LICENSE.md)
 
-The MIRT-Router baseline adapts the upstream MIRT model to the six agents in this experiment. The supplied rankings support offline reproduction. To obtain the upstream fitting dependencies, install `huggingface_hub`, `torch` and `transformers`, then run `python3 scripts/download_mirt.py --encoder` to fetch the upstream module and BERT encoder at fixed commits. See the [adapter](baselines/router_fit.py) and [fitted weights and rankings](baselines/irt_router). [Upstream IRT-Router](https://github.com/Mercidaiha/IRT-Router/tree/e8f258ced4ec3c40d795403603acd8c1cdfb994d)
+MIRT-Router adapts the MIRT model of [IRT-Router](https://github.com/Mercidaiha/IRT-Router/tree/e8f258ced4ec3c40d795403603acd8c1cdfb994d) to the agents of each benchmark, and the [fitted weights and rankings](baselines/irt_router) are included. The [adapter](baselines/router_fit.py) needs `huggingface_hub`, `torch` and `transformers`, and `python3 scripts/download_mirt.py --encoder` fetches the upstream module and the BERT encoder at fixed commits.
 
 ## Citation
 

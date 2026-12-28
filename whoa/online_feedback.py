@@ -1,4 +1,4 @@
-"""Feedback levels of the online variant (Appendix B.5, Table B.8).
+"""Feedback levels of the online variant (Appendix B.5, Table B.9).
 
   level    the MAS abstains (mark, withhold)   correct delivery   wrong delivery
   strong   Z revealed                          Z = 0              Z revealed

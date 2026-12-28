@@ -24,7 +24,7 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def frozen(path, data):
+def save_once(path, data):
     if path.exists():
         assert read(path) == data, path
     else:

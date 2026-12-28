@@ -1,6 +1,6 @@
 """Online variant of WHOA (Appendix B.5): every Stage 1 quantity re-estimated from deployment feedback.
 
-Feedback concerns the decision of the MAS on a closed task. At the medium level (Table B.8):
+Feedback concerns the decision of the MAS on a closed task. At the medium level (Table B.9):
   * the MAS abstained (mark, withhold)   -> whether the abstention was right, i.e. Z_j is revealed;
   * the MAS delivered, judged correct    -> Z_j = 0 and the delivered answer is correct;
   * the MAS delivered, judged wrong      -> Z_j unknown: unanswerable, or answerable with a wrong answer;
@@ -19,9 +19,6 @@ each task ran (with parameters fitted only on earlier tasks, so they are held-ou
   takes support         feature-cell frequencies by side and agent, shrunk to the pooled frequencies;
   formal reviewers      whoa.profiling.estimate on deployment reviews (likelihood ratios, correctness, MI ranking);
   claim checks          the response-law fields of whoa.response_law.build from deployment checks, shrunk to the pool.
-
-The deployment harness that collects the task records is not part of this release. The per-wave estimates of every
-run are in records/online/<setting>/rNN-parameters.jsonl.gz.
 """
 import math
 from collections import Counter, defaultdict

@@ -47,7 +47,7 @@ def swap_metric(row, side):
     return row['action'] == CAUSES[0] if row['status'] == 'ok' else None
 
 
-def paired(rows, left, right, side, metric, draws=5000, *, planned=False):
+def paired(rows, left, right, side, metric, draws=5000):
     cells = defaultdict(dict)
     for row in rows:
         if row['side'] != side or row['arm'] not in (left, right):
@@ -61,7 +61,7 @@ def paired(rows, left, right, side, metric, draws=5000, *, planned=False):
         assert cell.keys() == {left, right}
         l, r = cell[left], cell[right]
         a, b = metric(l, side), metric(r, side)
-        if not planned and (a is None or b is None):
+        if a is None or b is None:
             continue
         delta = int(bool(a)) - int(bool(b))
         g = sums[l['family']]

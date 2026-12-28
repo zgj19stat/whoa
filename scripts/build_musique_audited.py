@@ -1,4 +1,4 @@
-"""Reconstruct the frozen inputs and scoring keys from the official MuSiQue-Full files."""
+"""Reconstruct the inputs and scoring keys from the official MuSiQue-Full files."""
 import argparse
 from contextlib import ExitStack
 import hashlib

@@ -69,7 +69,7 @@ def size_ablation(root, section, meta, reference, family_index, weights, family_
             figure_counts[size] = rounds.sum(axis=0)
         else:
             row.update({k:float(np.mean(v)) for k,v in metrics.items()})
-        if section == "team_size" or size == "75":
+        if section == "team_size":
             difference = family_errors - reference[:, :2].sum(axis=1)
             row["paired_Err"] = [difference.sum()/150, *bootstrap(difference, weights, 2*family_sizes)]
         result[size] = row
@@ -101,7 +101,6 @@ def threshold_sensitivity(path):
     shown += [(.9, g) for g in (.1, .2, .3, .4)]
     labels = ("R_A", "R_U", "Err", "Acc")
     return dict(grid_settings=len(rates), replays_per_setting=6000,
-                reference=dict(zip(labels, fixed)),
-                table7=[dict(mark=m, gain=g, **dict(zip(labels, changes[m, g]))) for m, g in shown],
+                table_b8=[dict(mark=m, gain=g, **dict(zip(labels, changes[m, g]))) for m, g in shown],
                 max_Err_reduction=-min(v[2] for v in changes.values()),
                 max_Acc_increase=max(v[3] for v in changes.values()))

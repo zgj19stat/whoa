@@ -45,7 +45,7 @@ def sequential(order,k,vis,ears):
     return choice('mark',calls)
 
 
-def replay(records,paths,params,session,keys,skip,cal=False):
+def replay(records,paths,params,session,keys):
     opts={r['record_id']:[v['statement']['answer'] for v in r['calls'] if valid_take(v)] for r in records}
     questions={rid:keys[rid]['question'] for rid in opts}
     eq=session.equivalences(questions,opts)
@@ -59,9 +59,8 @@ def replay(records,paths,params,session,keys,skip,cal=False):
         os[NAMES[0]]['native_cost']=sequential(paths[rid]['cost_rank'],1,vis,False)
         for k in range(1,7):
             os[NAMES[0]][f'K{k}']=sequential(ranked,k,vis,False)
-            if not skip:
-                os[NAMES[1]][f'random_K{k}']=sequential(order,k,vis,True)
-                os[NAMES[1]][f'irt_K{k}']=sequential(ranked,k,vis,True)
+            os[NAMES[1]][f'random_K{k}']=sequential(order,k,vis,True)
+            os[NAMES[1]][f'irt_K{k}']=sequential(ranked,k,vis,True)
             calls=[vis[m] for m in order[:k]]
             votes=[v for v in calls if valid_take(v)]
             answers=[v['statement']['answer'] for v in votes]
@@ -85,7 +84,6 @@ def replay(records,paths,params,session,keys,skip,cal=False):
                     o=choice('answer',calls,selected['statement']['answer'],picked=selected['model'])
                 os[NAMES[2]][f't{t:.1f}_K{k}']=dict(o,posterior_U=post)
         for name,mapping in os.items():
-            if not mapping:continue
             for o in mapping.values():
                 if o['terminal']=='answer':o.update(grades[rid,o['answer']])
             record=dict(base_row(keys[rid],rep),order=order,calls=r['calls'],outcomes=mapping)
@@ -97,7 +95,7 @@ def replay(records,paths,params,session,keys,skip,cal=False):
 
 def fit(cal):
     from .router_fit import route
-    from .fitting_io import BASE, frozen
+    from .fitting_io import BASE, save_once
     paths=route(cal)
     counts=np.ones((6,2,3));attempt=np.ones(6)*2;correct=np.ones(6)
     for r in cal:
@@ -112,5 +110,5 @@ def fit(cal):
     params=dict(counts_plus_one=counts.tolist(),law=(counts/counts.sum(axis=2,keepdims=True)).tolist(),
                 correct_plus_one=correct.tolist(),take_plus_two=attempt.tolist(),accuracy=(correct/attempt).tolist(),
                 prior=sum(r['side']=='U' for r in cal)/len(cal))
-    frozen(BASE/'ds_vote/parameters.json',params)
+    save_once(BASE/'ds_vote/parameters.json',params)
     return paths,params

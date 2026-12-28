@@ -123,8 +123,8 @@ def main_figure():
         ('irt_router', [f'K{k}' for k in KS], 'MIRT-Router', '#1c68a6', 's', '-', 0),
         ('ds_vote', [f't0.5_K{k}' for k in KS], 'Weighted Vote', '#6a3f8a', 'v', '-', 1),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.75))
-    fig.subplots_adjust(left=.075, right=.99, bottom=.17, top=.74, wspace=.36)
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.4))
+    fig.subplots_adjust(left=.075, right=.99, bottom=.19, top=.79, wspace=.36)
     for ax, panel in zip(axes, PANELS):
         kind = panel[0]
         for s in practice + agents + own:
@@ -141,7 +141,7 @@ def main_figure():
            Line2D([], [], color='#1c68a6', marker='X', ms=6, lw=0, label='MIRT-Router (cost)'),
            handle('Weighted Vote', '#6a3f8a', 'v', '-', filled=True)]
     hs += [Line2D([], [], color=WHOA, marker='D', ms=6.5, lw=1.4, label='WHOA (4, 6, 8 agents)'), BLANK, BLANK]
-    fig.legend(handles=hs, loc='upper center', bbox_to_anchor=(.5, 1.0), ncol=4, frameon=False, fontsize=8,
+    fig.legend(handles=hs, loc='upper center', bbox_to_anchor=(.5, 1.0), ncol=5, frameon=False, fontsize=8,
                columnspacing=1.8, handlelength=2.0, handletextpad=.5, labelspacing=.3)
     fig.savefig(HERE / 'exp_main_scatter.pdf')
     plt.close(fig)

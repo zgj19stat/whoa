@@ -42,12 +42,6 @@
       "cache_read_tokens": 0.011,
       "output_tokens": 0.55
     },
-    "gpt-6.2-sol": {
-      "input_tokens": 2.2,
-      "output_tokens": 11.0,
-      "cache_read_tokens": 0.11,
-      "cache_write_tokens_30m": 2.75
-    },
     "claude-fable-5-2": {
       "cache_read_tokens": 0.44,
       "output_tokens": 44.0,
